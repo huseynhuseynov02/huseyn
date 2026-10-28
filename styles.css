@@ -744,6 +744,8 @@ html.is-ready .d4 { animation-delay: 0.36s; }
   overflow-wrap: anywhere;
 }
 
+.contact-list dd a + a { margin-left: 18px; }
+
 .legal {
   display: flex;
   flex-wrap: wrap;
@@ -771,7 +773,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
 .menu[hidden] { display: none; }
 .menu-top,
-.menu-bottom { display: flex; justify-content: space-between; gap: 16px; }
+.menu-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 .menu-nav { display: grid; margin: 6vh 0; }
 
 .menu-nav a {

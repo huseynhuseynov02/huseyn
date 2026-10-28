@@ -12,59 +12,10 @@ function loadImage(src) {
   });
 }
 
-function imagePixels(image) {
-  const scratch = document.createElement("canvas");
-  scratch.width = image.naturalWidth;
-  scratch.height = image.naturalHeight;
-  const ctx = scratch.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(image, 0, 0);
-  return ctx.getImageData(0, 0, scratch.width, scratch.height).data;
-}
-
-function sample(data, width, height, u, v) {
-  const x = Math.min(width - 1, Math.max(0, u * (width - 1)));
-  const y = Math.min(height - 1, Math.max(0, (1 - v) * (height - 1)));
-  const x0 = Math.floor(x);
-  const y0 = Math.floor(y);
-  const x1 = Math.min(width - 1, x0 + 1);
-  const y1 = Math.min(height - 1, y0 + 1);
-  const tx = x - x0;
-  const ty = y - y0;
-  const at = (px, py) => data[(py * width + px) * 4] / 255;
-  return (
-    at(x0, y0) * (1 - tx) * (1 - ty) +
-    at(x1, y0) * tx * (1 - ty) +
-    at(x0, y1) * (1 - tx) * ty +
-    at(x1, y1) * tx * ty
-  );
-}
-
-function reliefGeometry(depthImg) {
-  const width = depthImg.naturalWidth;
-  const height = depthImg.naturalHeight;
-  const data = imagePixels(depthImg);
-  const aspect = width / height;
-  const planeH = 2.62;
-  const planeW = planeH * aspect;
-  const geo = new THREE.PlaneGeometry(planeW, planeH, 150, 188);
-  const pos = geo.attributes.position;
-  const uv = geo.attributes.uv;
-  for (let i = 0; i < pos.count; i += 1) {
-    const depth = sample(data, width, height, uv.getX(i), uv.getY(i));
-    pos.setZ(i, Math.pow(depth, 1.15) * 0.46);
-  }
-  geo.computeVertexNormals();
-  return geo;
-}
-
 async function mount(canvas) {
-  let colorImg;
-  let depthImg;
+  let bust;
   try {
-    [colorImg, depthImg] = await Promise.all([
-      loadImage("portrait-cut.png"),
-      loadImage("portrait-depth.png"),
-    ]);
+    bust = await loadImage("portrait-bust.png");
   } catch (err) {
     return;
   }
@@ -90,44 +41,29 @@ async function mount(canvas) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30);
-  camera.position.set(0, -0.16, 6.9);
-  camera.lookAt(0, -0.2, 0);
+  camera.position.set(0, -0.08, 6.55);
+  camera.lookAt(0, -0.12, 0);
 
-  const colorTex = new THREE.Texture(colorImg);
-  colorTex.colorSpace = THREE.SRGBColorSpace;
-  colorTex.anisotropy = 8;
-  colorTex.needsUpdate = true;
+  const map = new THREE.Texture(bust);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  map.needsUpdate = true;
 
-  const frontGeo = reliefGeometry(depthImg);
-  const front = new THREE.Mesh(
-    frontGeo,
+  const aspect = bust.naturalWidth / bust.naturalHeight;
+  const height = 2.7;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(height * aspect, height),
     new THREE.MeshBasicMaterial({
-      map: colorTex,
+      map,
       transparent: true,
-      alphaTest: 0.22,
-      toneMapped: false,
-    })
-  );
-
-  const backGeo = frontGeo.clone();
-  const backPos = backGeo.attributes.position;
-  for (let i = 0; i < backPos.count; i += 1) backPos.setZ(i, backPos.getZ(i) - 0.055);
-  const back = new THREE.Mesh(
-    backGeo,
-    new THREE.MeshBasicMaterial({
-      map: colorTex,
-      color: 0x1a0828,
-      transparent: true,
-      alphaTest: 0.35,
-      side: THREE.BackSide,
+      alphaTest: 0.12,
       toneMapped: false,
     })
   );
 
   const rig = new THREE.Group();
-  rig.position.y = -0.2;
-  rig.add(back);
-  rig.add(front);
+  rig.position.y = -0.12;
+  rig.add(mesh);
   scene.add(rig);
 
   const look = { x: 0, y: 0 };
@@ -140,11 +76,11 @@ async function mount(canvas) {
   const clock = new THREE.Clock();
   const resize = () => {
     const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
-    camera.aspect = width / height;
+    const heightPx = canvas.clientHeight;
+    if (!width || !heightPx) return;
+    camera.aspect = width / heightPx;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
+    renderer.setSize(width, heightPx, false);
   };
   resize();
   new ResizeObserver(resize).observe(canvas.parentElement || canvas);
@@ -154,12 +90,12 @@ async function mount(canvas) {
     look.x += (aim.x - look.x) * 0.08;
     look.y += (aim.y - look.y) * 0.08;
     const scroll = Math.min(1, window.scrollY / (window.innerHeight * 0.85));
-    if (!reduce) rig.position.y = -0.2 + Math.sin(t * 1.2) * 0.02;
-    rig.rotation.y = look.x * 0.38 + scroll * 0.28;
-    rig.rotation.x = look.y * -0.12;
-    rig.position.x = scroll * 0.7;
-    camera.position.x = look.x * 0.08;
-    camera.lookAt(0, -0.2, 0);
+    if (!reduce) rig.position.y = -0.12 + Math.sin(t * 1.2) * 0.015;
+    rig.rotation.y = look.x * 0.18 + scroll * 0.16;
+    rig.rotation.x = look.y * -0.06;
+    rig.position.x = scroll * 0.55;
+    camera.position.x = look.x * 0.05;
+    camera.lookAt(0, -0.12, 0);
     renderer.render(scene, camera);
   };
 
