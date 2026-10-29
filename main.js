@@ -29,7 +29,7 @@
     if (!menu || !menuBtn) return;
     menu.hidden = !open;
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.textContent = open ? "Close" : "Menu";
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.classList.toggle("menu-open", open);
     [header, main, footer].forEach((el) => {
       if (el) el.inert = open;
@@ -41,6 +41,13 @@
       menuBtn.focus();
     }
   };
+
+  const markHeader = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  markHeader();
+  window.addEventListener("scroll", markHeader, { passive: true });
 
   menuBtn?.addEventListener("click", () => setMenu(menu.hidden));
   menu?.querySelectorAll(".menu-close, .menu-nav a").forEach((el) => {
@@ -108,8 +115,15 @@
     let startX = 0;
     let startScroll = 0;
 
+    let ignoreClick = false;
+
     row.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType !== "mouse") {
+        startScroll = row.scrollLeft;
+        ignoreClick = false;
+        return;
+      }
+      if (e.button !== 0) return;
       dragging = true;
       moved = false;
       startX = e.clientX;
@@ -125,17 +139,22 @@
       }
       if (moved) row.scrollLeft = startScroll - dx;
     });
-    const endDrag = () => {
+    const endDrag = (e) => {
+      if (e && e.pointerType && e.pointerType !== "mouse") {
+        ignoreClick = Math.abs(row.scrollLeft - startScroll) > 8;
+        return;
+      }
       dragging = false;
       row.classList.remove("is-dragging");
     };
     row.addEventListener("pointerup", endDrag);
     row.addEventListener("pointercancel", endDrag);
     row.addEventListener("click", (e) => {
-      if (!moved) return;
+      if (!moved && !ignoreClick) return;
       e.preventDefault();
       e.stopPropagation();
       moved = false;
+      ignoreClick = false;
     }, true);
     row.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") row.scrollBy({ left: 420, behavior: reduce ? "auto" : "smooth" });

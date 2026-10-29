@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070709">
   <meta name="description" content="Huseyn Huseynov is a computer science student, co-founder and CEO of DevJoint, and a fullstack developer based in Baku.">
   <meta name="format-detection" content="telephone=no">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
   </div>
 
   <header class="header">
-    <a class="brand" href="#top">huseyn</a>
+    <a class="brand" href="#top">Huseyn</a>
     <a class="header-mail" href="mailto:huseynhuseynov.contact@gmail.com">huseynhuseynov.contact@gmail.com</a>
     <nav class="nav" aria-label="Primary">
       <a href="#about">About</a>
@@ -65,7 +65,9 @@
       <a href="#study">Study</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </header>
 
   <aside class="rail hero-anim d4" aria-label="Contact links">
@@ -229,123 +231,169 @@
     <section class="section work-section" id="work">
       <div class="inner section-head" data-reveal>
         <h2>My <span class="grad">work</span></h2>
-        <span class="hint">04</span>
+        <span class="hint">05</span>
       </div>
       <div class="work-bleed">
         <div class="work-row" tabindex="0" aria-label="Selected work. Scroll sideways.">
           <article class="card card-wide">
-            <div class="visual visual-dj">
-              <div class="visual-top"><span>01 — Platform</span><span>Baku</span></div>
-              <div class="zoom">
-                <p class="visual-stat">500+</p>
-                <p class="visual-caption">participants in the previous cohort</p>
-                <ul class="mini-stats">
-                  <li><strong>10+</strong><span>team</span></li>
-                  <li><strong>6</strong><span>tracks</span></li>
+            <a class="card-face" href="https://devjoint.dev" target="_blank" rel="noopener noreferrer">
+              <div class="visual visual-dj">
+                <div class="visual-top"><span>01 — Platform</span><span>Baku</span></div>
+                <div class="zoom">
+                  <p class="visual-stat">500+</p>
+                  <p class="visual-caption">participants in the previous cohort</p>
+                  <ul class="mini-stats">
+                    <li><strong>10+</strong><span>team</span></li>
+                    <li><strong>6</strong><span>tracks</span></li>
+                  </ul>
+                </div>
+                <ul class="pills">
+                  <li>Frontend</li><li>Backend</li><li>Fullstack</li>
+                  <li>Data Science</li><li>Data Analytics</li><li>AI Engineering</li>
                 </ul>
+                <img class="site-preview" src="previews/devjoint.jpg" alt="" width="1280" height="800">
+                <span class="preview-note">Open site</span>
               </div>
-              <ul class="pills">
-                <li>Frontend</li><li>Backend</li><li>Fullstack</li>
-                <li>Data Science</li><li>Data Analytics</li><li>AI Engineering</li>
-              </ul>
-            </div>
-            <div class="card-meta">
-              <span class="num">01</span>
-              <div>
-                <h3>DevJoint</h3>
-                <p>IT education platform</p>
-              </div>
-            </div>
-            <p class="card-copy">Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%.</p>
-            <p class="tools-label">Focus</p>
-            <p class="tools">Leadership, curriculum, six learning tracks</p>
-            <p class="card-link"><a href="https://devjoint.dev" target="_blank" rel="noopener noreferrer">devjoint.dev</a></p>
-          </article>
-
-          <article class="card">
-            <div class="visual visual-s17">
-              <div class="visual-top"><span>02 — Product</span><span>Baku</span></div>
-              <div class="window zoom">
-                <div class="window-bar"><i></i><i></i><i></i></div>
-                <div class="window-body">
-                  <div class="window-side"><span></span><span></span><span></span><span></span></div>
-                  <div class="window-main">
-                    <b></b>
-                    <em></em>
-                    <em class="short"></em>
-                    <div class="cells"><i></i><i></i><i></i></div>
-                  </div>
+              <div class="card-meta">
+                <span class="num">01</span>
+                <div>
+                  <h3>DevJoint</h3>
+                  <p>IT education platform</p>
                 </div>
               </div>
-              <div class="visual-top"><span>Frontend &amp; backend</span><span>Stage17</span></div>
-            </div>
-            <div class="card-meta">
-              <span class="num">02</span>
-              <div>
-                <h3>Stage17</h3>
-                <p>Fullstack developer</p>
-              </div>
-            </div>
-            <p class="card-copy">Web application features, from the interface through to the backend. Apr 2026 – Present.</p>
-            <p class="tools-label">Focus</p>
-            <p class="tools">Frontend, backend, product features</p>
-            <p class="card-link"><a href="https://stage17.me" target="_blank" rel="noopener noreferrer">stage17.me</a></p>
+              <p class="card-copy">Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%.</p>
+              <p class="tools-label">Focus</p>
+              <p class="tools">Leadership, curriculum, six learning tracks</p>
+              <p class="card-link"><span>devjoint.dev</span></p>
+            </a>
           </article>
 
           <article class="card">
-            <div class="visual visual-fly">
-              <svg class="net zoom" viewBox="0 0 800 420" fill="none" aria-hidden="true">
-                <g stroke="rgba(243,243,241,0.35)" stroke-width="1.4">
-                  <path d="M70 110 L230 170 L390 70 L560 180 L730 100"/>
-                  <path d="M110 320 L250 220 L430 350 L610 240 L740 360"/>
-                  <path d="M230 170 L250 220"/>
-                  <path d="M390 70 L430 350"/>
-                  <path d="M560 180 L610 240"/>
-                </g>
-                <g fill="#f3f3f1">
-                  <circle cx="70" cy="110" r="4"/><circle cx="230" cy="170" r="4"/>
-                  <circle cx="560" cy="180" r="4"/><circle cx="730" cy="100" r="4"/>
-                  <circle cx="110" cy="320" r="4"/><circle cx="250" cy="220" r="4"/>
-                  <circle cx="430" cy="350" r="4"/><circle cx="610" cy="240" r="4"/>
-                  <circle cx="740" cy="360" r="4"/>
-                </g>
-                <circle cx="390" cy="70" r="8" fill="#c481ff"/>
-              </svg>
-              <p class="fly-line zoom">AI products, on the front end.</p>
-              <div class="visual-top"><span>03 — Interface</span><span>Remote</span></div>
-            </div>
-            <div class="card-meta">
-              <span class="num">03</span>
-              <div>
-                <h3>FlyRank AI</h3>
-                <p>Front-end AI engineer intern</p>
+            <a class="card-face" href="https://stage17.me" target="_blank" rel="noopener noreferrer">
+              <div class="visual visual-s17">
+                <div class="visual-top"><span>02 — Product</span><span>Baku</span></div>
+                <div class="window zoom">
+                  <div class="window-bar"><i></i><i></i><i></i></div>
+                  <div class="window-body">
+                    <div class="window-side"><span></span><span></span><span></span><span></span></div>
+                    <div class="window-main">
+                      <b></b>
+                      <em></em>
+                      <em class="short"></em>
+                      <div class="cells"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="visual-top"><span>Frontend &amp; backend</span><span>Stage17</span></div>
+                <img class="site-preview" src="previews/stage17.jpg" alt="" width="1280" height="800">
+                <span class="preview-note">Open site</span>
               </div>
-            </div>
-            <p class="card-copy">Frontend development for AI-driven products. Jul 2026 – Aug 2026. Remote.</p>
-            <p class="tools-label">Focus</p>
-            <p class="tools">Frontend, AI product interfaces</p>
+              <div class="card-meta">
+                <span class="num">02</span>
+                <div>
+                  <h3>Stage17</h3>
+                  <p>Fullstack developer</p>
+                </div>
+              </div>
+              <p class="card-copy">Web application features, from the interface through to the backend. Apr 2026 – Present.</p>
+              <p class="tools-label">Focus</p>
+              <p class="tools">Frontend, backend, product features</p>
+              <p class="card-link"><span>stage17.me</span></p>
+            </a>
           </article>
 
           <article class="card">
-            <div class="visual visual-code">
-              <div class="visual-top"><span>04 — Interface</span><span>Remote</span></div>
-              <div class="stack zoom">
-                <span>HTML</span>
-                <span class="outline">CSS</span>
-                <span>JS</span>
+            <a class="card-face" href="https://deyerx.vercel.app" target="_blank" rel="noopener noreferrer">
+              <div class="visual visual-dx">
+                <div class="visual-top"><span>03 — Product</span><span>Baku</span></div>
+                <div class="zoom">
+                  <p class="visual-stat">3.5×</p>
+                  <p class="visual-caption">sales-focused SMM and Meta ads</p>
+                </div>
+                <ul class="pills">
+                  <li>Landing</li><li>SMM</li><li>Meta ads</li><li>Content</li>
+                </ul>
+                <img class="site-preview" src="previews/deyerx.jpg" alt="" width="1280" height="800">
+                <span class="preview-note">Open site</span>
               </div>
-              <div class="visual-top"><span>CodeAlpha</span><span>2026</span></div>
-            </div>
-            <div class="card-meta">
-              <span class="num">04</span>
-              <div>
-                <h3>CodeAlpha</h3>
-                <p>Frontend developer intern</p>
+              <div class="card-meta">
+                <span class="num">03</span>
+                <div>
+                  <h3>DeyerX</h3>
+                  <p>SMM landing page</p>
+                </div>
               </div>
-            </div>
-            <p class="card-copy">Frontend development tasks in HTML, CSS, and JavaScript. Jul 2026 – Aug 2026. Remote.</p>
-            <p class="tools-label">Focus</p>
-            <p class="tools">HTML, CSS, JavaScript</p>
+              <p class="card-copy">Digital SMM and performance marketing site. Social content, Meta ads, and a consultation path built around sales.</p>
+              <p class="tools-label">Focus</p>
+              <p class="tools">Landing page, social content, performance ads</p>
+              <p class="card-link"><span>deyerx.vercel.app</span></p>
+            </a>
+          </article>
+
+          <article class="card">
+            <a class="card-face" href="https://flyrank.ai" target="_blank" rel="noopener noreferrer">
+              <div class="visual visual-fly">
+                <svg class="net zoom" viewBox="0 0 800 420" fill="none" aria-hidden="true">
+                  <g stroke="rgba(243,243,241,0.35)" stroke-width="1.4">
+                    <path d="M70 110 L230 170 L390 70 L560 180 L730 100"/>
+                    <path d="M110 320 L250 220 L430 350 L610 240 L740 360"/>
+                    <path d="M230 170 L250 220"/>
+                    <path d="M390 70 L430 350"/>
+                    <path d="M560 180 L610 240"/>
+                  </g>
+                  <g fill="#f3f3f1">
+                    <circle cx="70" cy="110" r="4"/><circle cx="230" cy="170" r="4"/>
+                    <circle cx="560" cy="180" r="4"/><circle cx="730" cy="100" r="4"/>
+                    <circle cx="110" cy="320" r="4"/><circle cx="250" cy="220" r="4"/>
+                    <circle cx="430" cy="350" r="4"/><circle cx="610" cy="240" r="4"/>
+                    <circle cx="740" cy="360" r="4"/>
+                  </g>
+                  <circle cx="390" cy="70" r="8" fill="#c481ff"/>
+                </svg>
+                <p class="fly-line zoom">AI products, on the front end.</p>
+                <div class="visual-top"><span>04 — Interface</span><span>Remote</span></div>
+                <img class="site-preview" src="previews/flyrank.jpg" alt="" width="1280" height="800">
+                <span class="preview-note">Open site</span>
+              </div>
+              <div class="card-meta">
+                <span class="num">04</span>
+                <div>
+                  <h3>FlyRank AI</h3>
+                  <p>Front-end AI engineer intern</p>
+                </div>
+              </div>
+              <p class="card-copy">Frontend development for AI-driven products. Jul 2026 – Aug 2026. Remote.</p>
+              <p class="tools-label">Focus</p>
+              <p class="tools">Frontend, AI product interfaces</p>
+              <p class="card-link"><span>flyrank.ai</span></p>
+            </a>
+          </article>
+
+          <article class="card">
+            <a class="card-face" href="https://codealpha.tech" target="_blank" rel="noopener noreferrer">
+              <div class="visual visual-code">
+                <div class="visual-top"><span>05 — Interface</span><span>Remote</span></div>
+                <div class="stack zoom">
+                  <span>HTML</span>
+                  <span class="outline">CSS</span>
+                  <span>JS</span>
+                </div>
+                <div class="visual-top"><span>CodeAlpha</span><span>2026</span></div>
+                <img class="site-preview" src="previews/codealpha.jpg" alt="" width="1280" height="800">
+                <span class="preview-note">Open site</span>
+              </div>
+              <div class="card-meta">
+                <span class="num">05</span>
+                <div>
+                  <h3>CodeAlpha</h3>
+                  <p>Frontend developer intern</p>
+                </div>
+              </div>
+              <p class="card-copy">Frontend development tasks in HTML, CSS, and JavaScript. Jul 2026 – Aug 2026. Remote.</p>
+              <p class="tools-label">Focus</p>
+              <p class="tools">HTML, CSS, JavaScript</p>
+              <p class="card-link"><span>codealpha.tech</span></p>
+            </a>
           </article>
         </div>
       </div>
@@ -443,7 +491,7 @@
         </div>
         <div>
           <dt>Social</dt>
-          <dd>
+          <dd class="social-links">
             <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer">WhatsApp</a>
