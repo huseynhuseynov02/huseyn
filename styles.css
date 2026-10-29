@@ -3,8 +3,8 @@
   --ink: #eae5ec;
   --muted: #9b95a3;
   --dim: #6f6978;
-  --purple: #c481ff;
-  --purple-2: #c2a4ff;
+  --purple: #3ec8ff;
+  --purple-2: #8ad8ff;
   --line: rgba(234, 229, 236, 0.14);
   --gutter: clamp(20px, 4.5vw, 72px);
   --header: 72px;
@@ -47,7 +47,7 @@ body::before {
   height: 280px;
   left: -120px;
   top: -120px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.55), transparent 68%);
+  background: radial-gradient(circle, rgba(30, 150, 255, 0.62), transparent 68%);
   pointer-events: none;
 }
 
@@ -58,7 +58,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { text-wrap: balance; }
 
-::selection { background: #c481ff; color: #140818; }
+::selection { background: #3ec8ff; color: #041018; }
 
 :focus-visible {
   outline: 2px solid var(--purple);
@@ -90,7 +90,7 @@ h1, h2 { text-wrap: balance; }
 }
 
 .grad {
-  background: linear-gradient(100deg, #f4f0f8 10%, #c481ff 70%);
+  background: linear-gradient(100deg, #f3f8ff 10%, #3ec8ff 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -145,7 +145,7 @@ h1, h2 { text-wrap: balance; }
   border-radius: 999px;
   background: #0c0c0e;
   color: #f4f1f6;
-  box-shadow: -10px 0 28px rgba(150, 80, 255, 0.45), 0 18px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: -10px 0 28px rgba(40, 160, 255, 0.5), 0 18px 40px rgba(0, 0, 0, 0.28);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -346,7 +346,7 @@ h1, h2 { text-wrap: balance; }
   width: 130%;
   height: 78%;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 45%, rgba(196, 129, 255, 0.85), rgba(110, 40, 210, 0.28) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(62, 200, 255, 0.9), rgba(10, 80, 230, 0.4) 42%, transparent 70%);
   filter: blur(6px);
   pointer-events: none;
 }
@@ -443,7 +443,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 }
 
 .panel {
-  border: 1px solid rgba(196, 129, 255, 0.28);
+  border: 1px solid rgba(62, 200, 255, 0.28);
   background: rgba(255, 255, 255, 0.02);
   padding: 22px 20px 26px;
   min-height: 320px;
@@ -522,7 +522,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
 .job:not(.is-now) .job-copy { color: #7d7786; }
 .org { color: var(--purple-2); margin-top: 4px; }
-.org a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: rgba(196, 129, 255, 0.55); }
+.org a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: rgba(62, 200, 255, 0.55); }
 .org a:hover { text-decoration-color: #fff; }
 .dates { margin-top: 4px; color: var(--dim); font-size: 0.92rem; }
 .year { display: none; }
@@ -569,7 +569,8 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
 .visual {
   position: relative;
-  min-height: 280px;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -610,6 +611,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  max-width: none;
   opacity: 0;
   z-index: 3;
   transition: opacity 0.4s var(--ease);
@@ -783,7 +785,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 .contact-list a {
   text-decoration: underline;
   text-underline-offset: 0.22em;
-  text-decoration-color: rgba(196, 129, 255, 0.7);
+  text-decoration-color: rgba(62, 200, 255, 0.7);
 }
 
 .card:hover .card-link span,
@@ -861,7 +863,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
 .social-links a:hover,
 .social-links a:active {
-  border-color: rgba(196, 129, 255, 0.8);
+  border-color: rgba(62, 200, 255, 0.8);
   color: #fff;
 }
 
@@ -884,7 +886,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
   inset: 0;
   z-index: 80;
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(196, 129, 255, 0.2), transparent 46%),
+    radial-gradient(ellipse at 100% 0%, rgba(62, 200, 255, 0.2), transparent 46%),
     #070709;
   padding: calc(16px + env(safe-area-inset-top, 0px)) var(--gutter) calc(22px + env(safe-area-inset-bottom, 0px));
   display: flex;
@@ -949,7 +951,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
     top: -26px;
     bottom: -26px;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(196, 129, 255, 0.85), transparent);
+    background: linear-gradient(to bottom, transparent, rgba(62, 200, 255, 0.85), transparent);
   }
 
   .job:first-child .year::before { top: 6px; }
@@ -964,8 +966,8 @@ html.is-ready .d4 { animation-delay: 0.36s; }
     height: 9px;
     border-radius: 50%;
     transform: translate(50%, -50%);
-    background: #f4e9ff;
-    box-shadow: 0 0 0 6px rgba(196, 129, 255, 0.18), 0 0 18px #c481ff;
+    background: #e8f6ff;
+    box-shadow: 0 0 0 6px rgba(62, 200, 255, 0.18), 0 0 18px #3ec8ff;
   }
 
   .row {
@@ -1039,7 +1041,6 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
   .card { flex-basis: min(42vw, 460px); }
   .card-wide { flex-basis: min(52vw, 640px); }
-  .visual { min-height: 340px; }
 }
 
 @media (max-width: 979px) {
@@ -1079,7 +1080,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
     border-radius: 22px;
     padding: 16px 16px 20px;
     background:
-      linear-gradient(180deg, rgba(196, 129, 255, 0.09), rgba(255, 255, 255, 0.02) 42%);
+      linear-gradient(180deg, rgba(62, 200, 255, 0.09), rgba(255, 255, 255, 0.02) 42%);
   }
 
   .switch {
@@ -1107,10 +1108,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 
   .card-wide { flex-basis: 88vw; }
 
-  .visual {
-    min-height: 58vw;
-    border-radius: 20px;
-  }
+  .visual { border-radius: 20px; }
 
   .card-face:active .visual { transform: scale(0.985); }
 
@@ -1166,7 +1164,7 @@ html.is-ready .d4 { animation-delay: 0.36s; }
     top: 28px;
     bottom: 0;
     width: 1px;
-    background: linear-gradient(to bottom, rgba(196, 129, 255, 0.75), rgba(196, 129, 255, 0.05));
+    background: linear-gradient(to bottom, rgba(62, 200, 255, 0.75), rgba(62, 200, 255, 0.05));
   }
 
   .job:last-child::before { bottom: 16px; }
@@ -1179,8 +1177,8 @@ html.is-ready .d4 { animation-delay: 0.36s; }
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #f4e9ff;
-    box-shadow: 0 0 0 5px rgba(196, 129, 255, 0.16);
+    background: #e8f6ff;
+    box-shadow: 0 0 0 5px rgba(62, 200, 255, 0.16);
   }
 
   .job:not(.is-now)::after { background: #6f6978; box-shadow: none; }
