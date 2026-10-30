@@ -114,47 +114,57 @@
     let moved = false;
     let startX = 0;
     let startScroll = 0;
-
-    let ignoreClick = false;
+    let suppressClick = false;
+    const dragThreshold = 12;
 
     row.addEventListener("pointerdown", (e) => {
       if (e.pointerType !== "mouse") {
         startScroll = row.scrollLeft;
-        ignoreClick = false;
+        suppressClick = false;
         return;
       }
       if (e.button !== 0) return;
       dragging = true;
       moved = false;
+      suppressClick = false;
       startX = e.clientX;
       startScroll = row.scrollLeft;
-      row.setPointerCapture(e.pointerId);
+      // Do not capture yet — capturing on every mousedown breaks <a> activation.
     });
     row.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) {
+      if (!moved && Math.abs(dx) > dragThreshold) {
         moved = true;
         row.classList.add("is-dragging");
+        try {
+          row.setPointerCapture(e.pointerId);
+        } catch (_) {
+          /* ignore */
+        }
       }
       if (moved) row.scrollLeft = startScroll - dx;
     });
     const endDrag = (e) => {
       if (e && e.pointerType && e.pointerType !== "mouse") {
-        ignoreClick = Math.abs(row.scrollLeft - startScroll) > 8;
+        suppressClick = Math.abs(row.scrollLeft - startScroll) > 8;
         return;
       }
+      if (moved) suppressClick = true;
       dragging = false;
+      moved = false;
       row.classList.remove("is-dragging");
+      if (e && typeof row.hasPointerCapture === "function" && row.hasPointerCapture(e.pointerId)) {
+        row.releasePointerCapture(e.pointerId);
+      }
     };
     row.addEventListener("pointerup", endDrag);
     row.addEventListener("pointercancel", endDrag);
     row.addEventListener("click", (e) => {
-      if (!moved && !ignoreClick) return;
+      if (!suppressClick) return;
       e.preventDefault();
       e.stopPropagation();
-      moved = false;
-      ignoreClick = false;
+      suppressClick = false;
     }, true);
     row.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") row.scrollBy({ left: 420, behavior: reduce ? "auto" : "smooth" });
