@@ -181,7 +181,27 @@
 
   const row = document.querySelector(".work-row");
   const bleed = document.querySelector(".work-bleed");
-  if (row && bleed) {
+  const workSection = document.querySelector(".work-section");
+  if (row && bleed && workSection && !reduce) {
+    const sticky = document.createElement("div");
+    sticky.className = "work-sticky";
+    while (workSection.firstChild) sticky.appendChild(workSection.firstChild);
+    workSection.appendChild(sticky);
+    workSection.classList.add("is-pinned");
+    row.classList.add("is-track");
+    const pin = () => {
+      const distance = Math.max(0, row.scrollWidth - window.innerWidth + 32);
+      workSection.style.setProperty("--pin-extra", distance + "px");
+      const extra = distance;
+      const start = workSection.offsetTop;
+      const progress = extra <= 0 ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / extra));
+      row.style.transform = "translate3d(" + (-distance * progress).toFixed(2) + "px,0,0)";
+      bleed.classList.toggle("is-end", progress > 0.98);
+    };
+    pin();
+    window.addEventListener("resize", pin);
+    window.addEventListener("scroll", pin, { passive: true });
+  } else if (row && bleed) {
     const edge = () => {
       bleed.classList.toggle("is-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 8);
     };
@@ -339,30 +359,45 @@
   if (!reduce) {
     document.querySelectorAll("h1, h2, .job h3").forEach((el) => split(el, "char"));
     document.querySelectorAll(".prose p, .job-copy, .panel [role='tabpanel'] > p:not(.panel-kicker)").forEach((el) => split(el, "word"));
+    document.querySelectorAll(".has-split").forEach((el) => {
+      if (!el.closest("h1")) el.classList.remove("has-split");
+    });
+    document.querySelectorAll("[data-reveal]").forEach((el) => el.removeAttribute("data-reveal"));
   }
 
-  const revealNodes = [...document.querySelectorAll("[data-reveal]")];
-  const work = document.querySelector(".work-section");
-  const reveal = () => {
+  const units = [...document.querySelectorAll("h2, .prose p, .facts > div, .job, .block .row, .contact-list > div, .panel")].filter((el) => !el.closest(".card"));
+  units.forEach((el) => {
+    if (el.querySelector(".piece")) el.classList.add("has-split");
+    else el.classList.add("rise");
+  });
+
+  const scrub = () => {
     if (!root.classList.contains("is-ready")) return;
-    const view = window.innerHeight * 0.9;
-    revealNodes.forEach((el) => {
-      if (el.classList.contains("in")) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < view && rect.bottom > 24) el.classList.add("in");
+    const start = window.innerHeight * 0.92;
+    const end = window.innerHeight * 0.4;
+    units.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+      const pieces = el.querySelectorAll(".piece");
+      if (!pieces.length) {
+        el.classList.toggle("in", progress > 0.4);
+        return;
+      }
+      const span = pieces.length + 2;
+      pieces.forEach((piece, index) => {
+        piece.classList.toggle("show", progress * span > index + 0.4);
+      });
+      el.classList.toggle("in", progress > 0.08);
     });
-    if (work && !work.classList.contains("is-in")) {
-      const rect = work.getBoundingClientRect();
-      if (rect.top < view && rect.bottom > 24) work.classList.add("is-in");
-    }
   };
 
   if (reduce) {
-    revealNodes.forEach((el) => el.classList.add("in"));
-    work?.classList.add("is-in");
+    units.forEach((el) => el.classList.add("in"));
+    document.querySelectorAll(".piece").forEach((el) => el.classList.add("show"));
+    document.querySelector(".work-section")?.classList.add("is-in");
   } else {
-    window.addEventListener("scroll", reveal, { passive: true });
-    window.addEventListener("resize", reveal);
+    window.addEventListener("scroll", scrub, { passive: true });
+    window.addEventListener("resize", scrub);
   }
 
   const smoothScrollTo = (top, done) => {
@@ -382,7 +417,7 @@
       if (p < 1) window.requestAnimationFrame(step);
       else {
         root.style.scrollBehavior = "";
-        reveal();
+        scrub();
         if (done) done();
       }
     };
@@ -424,7 +459,7 @@
   const bar = document.querySelector("[data-load-bar]");
   const ready = () => {
     root.classList.add("is-ready");
-    reveal();
+    scrub();
   };
 
   if (reduce || !loader) {
