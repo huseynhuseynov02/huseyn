@@ -52,7 +52,8 @@ body::before {
   animation: orb 16s ease-in-out infinite;
 }
 
-.scroll-line {
+.scroll-line,
+.jump-line {
   position: fixed;
   top: 0;
   left: 0;
@@ -65,6 +66,10 @@ body::before {
   box-shadow: 0 0 14px rgba(62, 200, 255, 0.85);
   pointer-events: none;
 }
+
+.jump-line { z-index: 76; height: 3px; }
+
+body.is-jump .jump-line { animation: jump 0.8s var(--ease); }
 
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -332,8 +337,8 @@ h1, h2 { text-wrap: balance; }
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0;
+  justify-content: flex-start;
+  gap: 18px;
   padding: calc(var(--header) + env(safe-area-inset-top, 0px) + 12px) var(--gutter) calc(20px + env(safe-area-inset-bottom, 0px));
   position: relative;
   overflow: visible;
@@ -357,6 +362,7 @@ h1, h2 { text-wrap: balance; }
 }
 
 .hero h1 span { display: block; }
+.hero h1 .piece { display: inline-block; }
 
 .hero-meta {
   display: flex;
@@ -372,12 +378,12 @@ h1, h2 { text-wrap: balance; }
 
 .portrait {
   position: relative;
-  width: min(100%, 460px);
+  width: min(74%, 280px);
+  aspect-ratio: 673 / 877;
   height: auto;
-  flex: 1 1 auto;
-  min-height: 220px;
-  max-height: 50dvh;
-  margin: 8px auto;
+  flex: 0 0 auto;
+  max-height: 36dvh;
+  margin: 4px auto 0;
   align-self: center;
 }
 
@@ -414,34 +420,49 @@ h1, h2 { text-wrap: balance; }
   margin-bottom: 10px;
 }
 
-.role-word {
+.role-slot {
+  position: relative;
+  overflow: hidden;
+  height: 1.05em;
+  margin-top: 6px;
   font-family: var(--display);
   font-weight: 600;
   font-size: clamp(2.6rem, 4.8vw, 4.6rem);
   letter-spacing: -0.045em;
   line-height: 0.9;
   text-transform: uppercase;
-  margin-top: 6px;
-  color: rgba(243, 243, 241, 0.28);
 }
 
-.role-word:not(.is-live) { display: none; }
-
-.role-word.is-live {
-  display: block;
+.role-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  color: transparent;
   background: linear-gradient(100deg, #f3f8ff 10%, #3ec8ff 70%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  transform: translateY(0);
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1);
 }
 
-.role-place { margin-top: 8px; color: var(--muted); }
+.role-word.is-enter { transform: translateY(115%); }
+.role-word.is-leave { transform: translateY(-115%); }
 
-.role-word.is-out,
+.role-place {
+  margin-top: 8px;
+  color: var(--muted);
+  transition: opacity 0.4s ease, transform 0.45s var(--ease);
+}
+
 .role-place.is-out {
   opacity: 0;
-  transform: translateY(-12px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transform: translateY(14px);
 }
 
 .hero-anim { opacity: 0; }
@@ -455,6 +476,13 @@ html.is-ready .d4 { animation-delay: 0.36s; }
 html.is-ready .hero h1 .hero-anim {
   animation-name: rise;
   animation-duration: 1.15s;
+}
+
+html.is-ready .hero h1 .has-split {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
 }
 
 html.is-ready .hero h1 .d2 { animation-delay: 0.16s; }
@@ -657,17 +685,6 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.74s; }
   color: #fff;
   text-shadow: 0 0 22px rgba(62, 200, 255, 0.85);
 }
-
-.credit {
-  margin-top: clamp(36px, 6vh, 64px);
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.credit + .legal { margin-top: 22px; }
 
 .marquee {
   overflow: hidden;
@@ -1063,6 +1080,23 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.74s; }
   gap: 8px 10px;
 }
 
+.social-links a,
+.menu-bottom a {
+  gap: 8px;
+}
+
+.social-links svg,
+.menu-bottom svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .social-links a {
   margin: 0;
   min-height: 40px;
@@ -1111,7 +1145,12 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.74s; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.4s ease, transform 0.55s var(--ease);
 }
+
+body.menu-open .menu { opacity: 1; transform: none; }
 
 .menu[hidden] { display: none; }
 .menu-top,
@@ -1140,11 +1179,77 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(42px);
+  transition: opacity 0.75s var(--ease), transform 0.9s var(--ease);
 }
 
 .js [data-reveal].in { opacity: 1; transform: none; }
+
+.js [data-reveal].has-split { transform: none; }
+.js [data-reveal].has-split.in { transition-duration: 0.01s; }
+
+.piece-wordwrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.piece {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em);
+  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease), filter 0.7s ease;
+  transition-delay: calc(var(--i) * 16ms);
+}
+
+.piece-char { transform: translateY(0.9em) rotate(7deg); }
+
+.has-split.in .piece {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+html.is-ready h1 .piece {
+  animation: letter 0.95s var(--ease) both;
+  animation-delay: calc(0.08s + var(--i) * 34ms);
+}
+
+.js .has-split .facts div,
+.js .job.has-split .org,
+.js .job.has-split .dates,
+.js .job.has-split .year {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
+}
+
+.js .has-split.in .facts div,
+.js .job.has-split.in .org,
+.js .job.has-split.in .dates,
+.js .job.has-split.in .year {
+  opacity: 1;
+  transform: none;
+}
+
+.js .has-split.in .facts div:nth-child(1) { transition-delay: 0.18s; }
+.js .has-split.in .facts div:nth-child(2) { transition-delay: 0.28s; }
+.js .has-split.in .facts div:nth-child(3) { transition-delay: 0.38s; }
+.js .job.has-split.in .org { transition-delay: 0.08s; }
+.js .job.has-split.in .dates,
+.js .job.has-split.in .year { transition-delay: 0.16s; }
+
+.js .block .row {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.75s var(--ease);
+}
+
+.js .block.in .row { opacity: 1; transform: none; }
+.js .block.in .row:nth-child(2) { transition-delay: 0.06s; }
+.js .block.in .row:nth-child(3) { transition-delay: 0.14s; }
+.js .block.in .row:nth-child(4) { transition-delay: 0.22s; }
+
+.panel [role="tabpanel"].is-swap { animation: panel-in 0.5s var(--ease); }
 
 .js .timeline .job:nth-child(2) { transition-delay: 0.08s; }
 .js .timeline .job:nth-child(3) { transition-delay: 0.16s; }
@@ -1170,8 +1275,24 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
 .js .work-section.is-in .card:nth-child(5) { animation-delay: 0.32s; }
 
 @keyframes up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes panel-in {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes letter {
+  from { opacity: 0; transform: translateY(0.85em) rotate(8deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes jump {
+  0% { transform: scaleX(0); transform-origin: left center; }
+  42% { transform: scaleX(1); transform-origin: left center; }
+  100% { transform: scaleX(0); transform-origin: right center; }
 }
 
 @keyframes rise {
@@ -1309,22 +1430,19 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
     padding-left: 6vw;
   }
 
+  .hero h1 { font-size: clamp(3rem, 4.6vw, 4.6rem); }
+
   .portrait {
     z-index: 1;
-    flex: none;
-    width: 168%;
-    height: 108%;
-    min-height: 0;
-    max-height: none;
-    margin: 0 0 0 -34%;
-    align-self: end;
+    width: min(92%, 320px);
+    max-height: 64vh;
+    margin: auto 0 auto auto;
+    align-self: center;
+    justify-self: end;
     pointer-events: none;
   }
 
-  .role-word {
-    white-space: nowrap;
-    font-size: clamp(2.15rem, 3.2vw, 3.35rem);
-  }
+  .role-slot { font-size: clamp(2.15rem, 3.2vw, 3.35rem); }
 
   .about-grid { max-width: 720px; }
 
@@ -1333,8 +1451,6 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
     gap: 48px;
     align-items: center;
   }
-
-  .credit { margin-left: auto; max-width: 16rem; }
 
   .cv-edge {
     display: flex;
@@ -1403,7 +1519,7 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
 
   .role-kicker { margin-bottom: 4px; font-size: 1.05rem; }
 
-  .role-word { font-size: clamp(2.15rem, 10.5vw, 3.1rem); }
+  .role-slot { font-size: clamp(2.15rem, 10.5vw, 3.1rem); }
 
   .role-place { font-size: 1.02rem; }
 
@@ -1532,7 +1648,14 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
     bottom: 0;
     width: 1px;
     background: linear-gradient(to bottom, rgba(62, 200, 255, 0.75), rgba(62, 200, 255, 0.05));
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.9s var(--ease);
   }
+
+  .job.in::before { transform: scaleY(1); }
+
+  .job.is-now.in::after { animation: pulse 1.6s ease-in-out infinite; }
 
   .job:last-child::before { bottom: 16px; }
 
@@ -1582,7 +1705,13 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
   .hero-anim,
   .js [data-reveal],
   .js .card,
-  .menu-nav a { opacity: 1; transform: none; animation: none; transition: none; }
+  .js .block .row,
+  .js .has-split .facts div,
+  .js .job.has-split .org,
+  .js .job.has-split .dates,
+  .js .job.has-split .year,
+  .piece,
+  .menu-nav a { opacity: 1; transform: none; filter: none; animation: none; transition: none; }
   .loader-track,
   .marquee-track,
   .stack-field span,
@@ -1592,11 +1721,16 @@ body.menu-open .menu-nav a:nth-child(5) { animation-delay: 0.28s; }
   .nav a span,
   .grad,
   .glow,
+  .jump-line,
   body::before { animation: none; transition: none; }
+  .menu { opacity: 1; transform: none; }
   .cursor { display: none !important; }
   .job.is-now .year::after,
-  .year::before { animation: none; }
-  .year::before { transform: none; }
+  .job.is-now::after,
+  .year::before,
+  .job::before { animation: none; }
+  .year::before,
+  .job::before { transform: none; }
 }
 
 @media print {
