@@ -19,6 +19,36 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  const cursor = document.querySelector(".cursor");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (cursor && fine && !reduce && window.innerWidth >= 980) {
+    document.body.classList.add("has-cursor");
+    let x = 0;
+    let y = 0;
+    let cx = 0;
+    let cy = 0;
+    window.addEventListener("pointermove", (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      cursor.style.opacity = "1";
+    });
+    const grow = (on) => {
+      cursor.style.width = on ? "46px" : "18px";
+      cursor.style.height = on ? "46px" : "18px";
+      cursor.style.margin = on ? "-23px 0 0 -23px" : "-9px 0 0 -9px";
+    };
+    document.addEventListener("pointerover", (e) => {
+      grow(Boolean(e.target.closest("a, button")));
+    });
+    const follow = () => {
+      cx += (x - cx) * 0.22;
+      cy += (y - cy) * 0.22;
+      cursor.style.transform = "translate(" + cx + "px," + cy + "px)";
+      window.requestAnimationFrame(follow);
+    };
+    follow();
+  }
+
   const menuBtn = document.querySelector(".menu-btn");
   const menu = document.querySelector(".menu");
   const header = document.querySelector(".header");
@@ -42,9 +72,13 @@
     }
   };
 
+  const line = document.querySelector(".scroll-line");
   const markHeader = () => {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (!line || reduce) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    line.style.transform = "scaleX(" + progress.toFixed(4) + ")";
   };
   markHeader();
   window.addEventListener("scroll", markHeader, { passive: true });
@@ -69,6 +103,9 @@
   };
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") selectTab(tab);
+    });
     tab.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
@@ -83,21 +120,39 @@
     { word: "Developer", place: "at Stage17" },
     { word: "GRC trainee", place: "at MilliSec" },
   ];
-  const roleWord = document.querySelector("[data-role-word]");
+  const roleWords = [...document.querySelectorAll("[data-role-word]")];
   const rolePlace = document.querySelector("[data-role-place]");
-  if (roleWord && rolePlace && !reduce) {
+  if (roleWords.length > 1 && rolePlace && !reduce) {
     let index = 0;
+    const paint = (i) => {
+      roleWords[0].textContent = roles[i].word;
+      roleWords[1].textContent = roles[(i + 1) % roles.length].word;
+      rolePlace.textContent = roles[i].place;
+    };
     window.setInterval(() => {
-      roleWord.classList.add("is-out");
+      roleWords.forEach((word) => word.classList.add("is-out"));
       rolePlace.classList.add("is-out");
       window.setTimeout(() => {
         index = (index + 1) % roles.length;
-        roleWord.textContent = roles[index].word;
-        rolePlace.textContent = roles[index].place;
-        roleWord.classList.remove("is-out");
+        paint(index);
+        roleWords.forEach((word) => word.classList.remove("is-out"));
         rolePlace.classList.remove("is-out");
       }, 280);
     }, 2600);
+  }
+
+  const stack = document.querySelector("[data-stack]");
+  if (stack && !reduce) {
+    stack.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = stack.getBoundingClientRect();
+      stack.style.setProperty("--mx", ((e.clientX - rect.left) / rect.width - 0.5).toFixed(3));
+      stack.style.setProperty("--my", ((e.clientY - rect.top) / rect.height - 0.5).toFixed(3));
+    });
+    stack.addEventListener("pointerleave", () => {
+      stack.style.removeProperty("--mx");
+      stack.style.removeProperty("--my");
+    });
   }
 
   const row = document.querySelector(".work-row");
@@ -160,6 +215,27 @@
       if (e.key === "ArrowRight") row.scrollBy({ left: 420, behavior: reduce ? "auto" : "smooth" });
       if (e.key === "ArrowLeft") row.scrollBy({ left: -420, behavior: reduce ? "auto" : "smooth" });
     });
+
+    if (!reduce) {
+      let wheelTimer = 0;
+      row.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || window.innerWidth < 980) return;
+        const max = row.scrollWidth - row.clientWidth;
+        if (max < 8) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (!delta) return;
+        const atStart = row.scrollLeft <= 0;
+        const atEnd = row.scrollLeft >= max - 2;
+        if ((delta > 0 && atEnd) || (delta < 0 && atStart)) return;
+        e.preventDefault();
+        row.style.scrollSnapType = "none";
+        row.scrollLeft += delta;
+        window.clearTimeout(wheelTimer);
+        wheelTimer = window.setTimeout(() => {
+          row.style.scrollSnapType = "";
+        }, 160);
+      }, { passive: false });
+    }
   }
 
   const links = [...document.querySelectorAll(".nav a")];
@@ -185,6 +261,7 @@
 
   const revealAll = () => {
     document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
+    document.querySelector(".work-section")?.classList.add("is-in");
   };
 
   if (!reduce && "IntersectionObserver" in window) {
@@ -199,6 +276,15 @@
       { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    const work = document.querySelector(".work-section");
+    if (work) {
+      const workObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        work.classList.add("is-in");
+        workObserver.disconnect();
+      }, { threshold: 0.18 });
+      workObserver.observe(work);
+    }
     window.setTimeout(revealAll, 4000);
   } else {
     revealAll();

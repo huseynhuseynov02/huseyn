@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -41,6 +41,7 @@
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
+  <div class="scroll-line" aria-hidden="true"></div>
 
   <div class="loader" role="status" aria-label="Loading portfolio">
     <div class="loader-marquee" aria-hidden="true">
@@ -60,10 +61,10 @@
     <a class="brand" href="#top">Huseyn</a>
     <a class="header-mail" href="mailto:huseynhuseynov.contact@gmail.com">huseynhuseynov.contact@gmail.com</a>
     <nav class="nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#study">Study</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" aria-label="About"><span>About</span><span aria-hidden="true">About</span></a>
+      <a href="#work" aria-label="Work"><span>Work</span><span aria-hidden="true">Work</span></a>
+      <a href="#study" aria-label="Study"><span>Study</span><span aria-hidden="true">Study</span></a>
+      <a href="#contact" aria-label="Contact"><span>Contact</span><span aria-hidden="true">Contact</span></a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -88,6 +89,9 @@
     </a>
   </aside>
 
+  <a class="cv-edge" href="Huseyn-Huseynov-CV.pdf" download>CV</a>
+  <div class="cursor" aria-hidden="true"></div>
+
   <main>
     <section class="hero">
       <div class="hero-copy">
@@ -109,7 +113,8 @@
 
       <div class="hero-role hero-anim d3">
         <p class="role-kicker">A</p>
-        <p class="role-word" data-role-word>Co-founder</p>
+        <p class="role-word is-live" data-role-word>Co-founder</p>
+        <p class="role-word" data-role-word>Developer</p>
         <p class="role-place" data-role-place>of DevJoint</p>
       </div>
     </section>
@@ -140,47 +145,48 @@
           </dl>
         </div>
 
-        <div class="panel" data-reveal>
+      </div>
+    </section>
+
+    <section class="section what-section" id="practice">
+      <div class="inner">
+        <h2 data-reveal>What <span class="grad">I do</span></h2>
+        <div class="what-layout">
           <div class="switch" role="tablist" aria-label="What I do">
             <button type="button" role="tab" id="tab-develop" aria-controls="panel-develop" aria-selected="true">Develop</button>
             <button type="button" role="tab" id="tab-found" aria-controls="panel-found" aria-selected="false" tabindex="-1">Found</button>
             <button type="button" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" tabindex="-1">Audit</button>
           </div>
-          <div id="panel-develop" role="tabpanel" aria-labelledby="tab-develop">
-            <p class="panel-kicker">What I develop</p>
-            <p>I build and maintain web application features across the frontend and the backend. That includes fullstack work at Stage17 and frontend internships at FlyRank AI and CodeAlpha.</p>
-            <p class="panel-kicker">Skillset</p>
-            <ul class="tags">
-              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React.js</li>
-              <li>Java</li><li>Python</li><li>C</li><li>OOP</li><li>Data structures</li>
-            </ul>
-          </div>
-          <div id="panel-found" role="tabpanel" aria-labelledby="tab-found" hidden>
-            <p class="panel-kicker">What I founded</p>
-            <p>DevJoint is an IT education platform in Baku. I lead a team of 10+. The previous cohort reached 500+ participants across Frontend, Backend, Fullstack, Data Science, Data Analytics, and AI Engineering. The free, self-paced, and mentor-led tiers include scholarships up to 100%.</p>
-            <p class="panel-kicker">Skillset</p>
-            <ul class="tags">
-              <li>Team leadership</li><li>Partnerships</li><li>Entrepreneurship</li><li>Mentorship</li><li>Curriculum</li>
-            </ul>
-          </div>
-          <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
-            <p class="panel-kicker">What I study next to the product</p>
-            <p>At MilliSec I train in governance, risk, compliance, and IT audit. I hold ISC2’s Foundations of Governance, Risk, and Compliance certificate.</p>
-            <p class="panel-kicker">Skillset</p>
-            <ul class="tags">
-              <li>Governance</li><li>Risk assessment</li><li>Security controls</li><li>Security auditing</li><li>Regulatory compliance</li>
-            </ul>
+          <div class="panel" data-reveal>
+            <div id="panel-develop" role="tabpanel" aria-labelledby="tab-develop">
+              <p class="panel-kicker">Description</p>
+              <p>I build and maintain web application features across the frontend and the backend. That includes fullstack work at Stage17 and frontend internships at FlyRank AI and CodeAlpha.</p>
+              <p class="panel-kicker">Skillset and tools</p>
+              <ul class="tags">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React.js</li>
+                <li>Java</li><li>Python</li><li>C</li><li>OOP</li><li>Data structures</li>
+              </ul>
+            </div>
+            <div id="panel-found" role="tabpanel" aria-labelledby="tab-found" hidden>
+              <p class="panel-kicker">Description</p>
+              <p>DevJoint is an IT education platform in Baku. I lead a team of 10+. The previous cohort reached 500+ participants across Frontend, Backend, Fullstack, Data Science, Data Analytics, and AI Engineering. The free, self-paced, and mentor-led tiers include scholarships up to 100%.</p>
+              <p class="panel-kicker">Skillset and tools</p>
+              <ul class="tags">
+                <li>Team leadership</li><li>Partnerships</li><li>Entrepreneurship</li><li>Mentorship</li><li>Curriculum</li>
+              </ul>
+            </div>
+            <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+              <p class="panel-kicker">Description</p>
+              <p>At MilliSec I train in governance, risk, compliance, and IT audit. I hold ISC2’s Foundations of Governance, Risk, and Compliance certificate.</p>
+              <p class="panel-kicker">Skillset and tools</p>
+              <ul class="tags">
+                <li>Governance</li><li>Risk assessment</li><li>Security controls</li><li>Security auditing</li><li>Regulatory compliance</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <p>HTML5 — CSS3 — JavaScript — React.js — Java — Python — C — OOP — Data structures — Governance — Risk — Compliance — Security auditing — Leadership —&nbsp;</p>
-        <p>HTML5 — CSS3 — JavaScript — React.js — Java — Python — C — OOP — Data structures — Governance — Risk — Compliance — Security auditing — Leadership —&nbsp;</p>
-      </div>
-    </div>
 
     <section class="section" id="career">
       <div class="inner">
@@ -262,7 +268,7 @@
                 </div>
               </div>
               <p class="card-copy">Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%.</p>
-              <p class="tools-label">Focus</p>
+              <p class="tools-label">Tools and features</p>
               <p class="tools">Leadership, curriculum, six learning tracks</p>
               <p class="card-link"><span>devjoint.dev</span></p>
             </a>
@@ -296,7 +302,7 @@
                 </div>
               </div>
               <p class="card-copy">Web application features, from the interface through to the backend. Apr 2026 – Present.</p>
-              <p class="tools-label">Focus</p>
+              <p class="tools-label">Tools and features</p>
               <p class="tools">Frontend, backend, product features</p>
               <p class="card-link"><span>stage17.me</span></p>
             </a>
@@ -324,7 +330,7 @@
                 </div>
               </div>
               <p class="card-copy">Digital SMM and performance marketing site. Social content, Meta ads, and a consultation path built around sales.</p>
-              <p class="tools-label">Focus</p>
+              <p class="tools-label">Tools and features</p>
               <p class="tools">Landing page, social content, performance ads</p>
               <p class="card-link"><span>deyerx.tech</span></p>
             </a>
@@ -363,7 +369,7 @@
                 </div>
               </div>
               <p class="card-copy">Frontend development for AI-driven products. Jul 2026 – Aug 2026. Remote.</p>
-              <p class="tools-label">Focus</p>
+              <p class="tools-label">Tools and features</p>
               <p class="tools">Frontend, AI product interfaces</p>
               <p class="card-link"><span>flyrank.ai</span></p>
             </a>
@@ -390,11 +396,39 @@
                 </div>
               </div>
               <p class="card-copy">Frontend development tasks in HTML, CSS, and JavaScript. Jul 2026 – Aug 2026. Remote.</p>
-              <p class="tools-label">Focus</p>
+              <p class="tools-label">Tools and features</p>
               <p class="tools">HTML, CSS, JavaScript</p>
               <p class="card-link"><span>codealpha.tech</span></p>
             </a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack-section" id="stack">
+      <div class="inner section-head" data-reveal>
+        <h2>My <span class="grad">techstack</span></h2>
+      </div>
+      <div class="stack-field" data-stack>
+        <span style="--d:-0.8">HTML5</span>
+        <span style="--d:0.45">CSS3</span>
+        <span style="--d:1">JavaScript</span>
+        <span style="--d:-0.35">React.js</span>
+        <span style="--d:0.7">Java</span>
+        <span style="--d:-1">Python</span>
+        <span style="--d:0.25">C</span>
+        <span style="--d:0.85">OOP</span>
+        <span style="--d:-0.55">Data structures</span>
+        <span style="--d:0.6">Governance</span>
+        <span style="--d:-0.2">Risk</span>
+        <span style="--d:0.9">Compliance</span>
+        <span style="--d:-0.75">Security auditing</span>
+        <span style="--d:0.4">Leadership</span>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <p>HTML5 — CSS3 — JavaScript — React.js — Java — Python — C — OOP — Data structures — Governance — Risk — Compliance — Security auditing — Leadership —&nbsp;</p>
+          <p>HTML5 — CSS3 — JavaScript — React.js — Java — Python — C — OOP — Data structures — Governance — Risk — Compliance — Security auditing — Leadership —&nbsp;</p>
         </div>
       </div>
     </section>
@@ -475,21 +509,21 @@
   <footer class="contact" id="contact">
     <div class="inner">
       <p class="eyebrow">Contact</p>
-      <h2 class="display">Get in <span class="grad">touch</span></h2>
+      <h2 class="display" data-reveal>Get in <span class="grad">touch</span></h2>
       <dl class="contact-list">
-        <div>
+        <div data-reveal>
           <dt>Email</dt>
           <dd><a href="mailto:huseynhuseynov.contact@gmail.com">huseynhuseynov.contact@gmail.com</a></dd>
         </div>
-        <div>
+        <div data-reveal>
           <dt>Phone</dt>
           <dd><a href="tel:+994993327202">+994 99 332 72 02</a></dd>
         </div>
-        <div>
+        <div data-reveal>
           <dt>Location</dt>
           <dd>Baku, Azerbaijan</dd>
         </div>
-        <div>
+        <div data-reveal>
           <dt>Social</dt>
           <dd class="social-links">
             <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -497,11 +531,12 @@
             <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </dd>
         </div>
-        <div>
+        <div data-reveal>
           <dt>CV</dt>
           <dd><a href="Huseyn-Huseynov-CV.pdf" download>Download PDF</a></dd>
         </div>
       </dl>
+      <p class="credit" data-reveal>Designed and developed<br>by Huseyn Huseynov</p>
       <div class="legal">
         <span>© <span data-year>2026</span> Huseyn Huseynov</span>
         <span>Baku, Azerbaijan</span>
@@ -530,7 +565,7 @@
     </div>
   </div>
 
-  <script src="main.js" defer></script>
+  <script src="main.js?v=6" defer></script>
   <script type="module" src="hero3d.js?v=9"></script>
 </body>
 </html>
