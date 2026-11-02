@@ -660,22 +660,10 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.54s; }
   padding: 28px 26px 40px;
 }
 
-.what-section .panel::after {
-  content: "";
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid #f3f3f1;
-  border-bottom: 1.5px solid #f3f3f1;
-  transform: rotate(45deg);
-  opacity: 0.7;
-}
-
 .what-section.is-stepped {
-  height: calc(100dvh + var(--pin-extra, 0px));
+  height: calc(100svh + var(--pin-extra, 0px));
   padding: 0;
+  overflow-anchor: none;
 }
 
 .what-sticky { display: contents; }
@@ -683,11 +671,13 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.54s; }
 .what-section.is-stepped .what-sticky {
   position: sticky;
   top: 0;
-  height: 100dvh;
+  height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
   box-sizing: border-box;
   padding: calc(var(--header) + 8px) 0 20px;
 }
@@ -1372,8 +1362,8 @@ html.is-ready h1 .piece {
 }
 
 @keyframes panel-in {
-  from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes letter {
@@ -1591,6 +1581,9 @@ html.is-ready h1 .piece {
 }
 
 @media (max-width: 979px) {
+  html { scroll-behavior: auto; }
+  .what-section h2 { margin-bottom: 16px; }
+
   :root { --gutter: 22px; --header: 84px; }
 
   .header-mail { display: none; }
@@ -1662,7 +1655,7 @@ html.is-ready h1 .piece {
 
   .what-section .switch button {
     padding: 0;
-    font-size: clamp(2.5rem, 12vw, 3.4rem);
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
   }
 
   .job h3 { font-size: clamp(1.55rem, 7vw, 2.15rem); }
@@ -1855,20 +1848,6 @@ html.is-ready .header .blur-enter,
 .job:hover .spot,
 .job.is-open .spot,
 .job:active .spot { opacity: 1; }
-
-.ext {
-  display: inline-block;
-  margin-left: 0.28em;
-  font-style: normal;
-  transition: transform 0.35s var(--spring);
-}
-
-a:hover .ext,
-a:active .ext,
-.card:hover .ext,
-.card:active .ext,
-.job:hover .ext,
-.job:active .ext { transform: translate(0.125rem, -0.125rem); }
 
 .copy-email {
   display: inline-flex;

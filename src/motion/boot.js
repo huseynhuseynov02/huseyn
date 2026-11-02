@@ -63,7 +63,7 @@ export function boot() {
   window.addEventListener("scroll", markHeader, { passive: true });
 
   const tabs = [...document.querySelectorAll(".switch [role='tab']")];
-  const selectTab = (tab) => {
+  const selectTab = (tab, animate = true) => {
     tabs.forEach((item) => {
       const on = item === tab;
       item.setAttribute("aria-selected", on ? "true" : "false");
@@ -71,11 +71,7 @@ export function boot() {
       const panel = document.getElementById(item.getAttribute("aria-controls"));
       if (!panel) return;
       panel.hidden = !on;
-      if (on && !reduce) {
-        panel.classList.remove("is-swap");
-        void panel.offsetWidth;
-        panel.classList.add("is-swap");
-      }
+      panel.classList.toggle("is-swap", on && animate && !reduce);
     });
   };
   tabs.forEach((tab, index) => {
@@ -99,22 +95,48 @@ export function boot() {
     }
     practice.classList.add("is-stepped");
     let shown = -1;
-    const stepTabs = () => {
-      const distance = Math.round(window.innerHeight * 0.85 * (tabs.length - 1));
+    let distance = 0;
+    let start = 0;
+    let pinWidth = -1;
+    let pinHeight = 0;
+    let frame = 0;
+    const measure = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (pinWidth === w && Math.abs(h - pinHeight) < 160) return;
+      pinWidth = w;
+      pinHeight = h;
+      const step = w < 980 ? 0.7 : 0.85;
+      distance = Math.round(h * step * (tabs.length - 1));
       practice.style.setProperty("--pin-extra", distance + "px");
-      const start = practice.offsetTop;
+      start = practice.offsetTop;
+    };
+    const applyStep = () => {
+      frame = 0;
       const progress = distance <= 0 ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / distance));
-      const index = Math.min(tabs.length - 1, Math.floor(progress * tabs.length));
+      const raw = Math.min(tabs.length - 1, Math.floor(Math.min(0.999999, progress) * tabs.length));
+      let index = raw;
+      if (shown >= 0 && raw < shown && progress > shown / tabs.length - 0.08) index = shown;
       if (index === shown) return;
       shown = index;
-      selectTab(tabs[index]);
+      selectTab(tabs[index], false);
     };
-    stepTabs();
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(applyStep);
+    };
+    const remeasure = () => {
+      pinWidth = -1;
+      measure();
+      applyStep();
+    };
+    measure();
+    applyStep();
     if (practice.dataset.stepBound !== "1") {
       practice.dataset.stepBound = "1";
-      window.addEventListener("scroll", stepTabs, { passive: true });
-      window.addEventListener("resize", stepTabs);
-      window.addEventListener("portfolio:layout", stepTabs);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", remeasure);
+      window.addEventListener("portfolio:layout", remeasure);
     }
   } else {
     tabs.forEach((tab) => {

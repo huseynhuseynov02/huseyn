@@ -176,7 +176,7 @@ export function Career() {
                   </button>
                   <p className="org">
                     {job.href ? (
-                      <a href={job.href} target="_blank" rel="noopener noreferrer">{job.org}<i className="ext" aria-hidden="true">↗</i></a>
+                      <a href={job.href} target="_blank" rel="noopener noreferrer">{job.org}</a>
                     ) : job.org}
                   </p>
                   <p className="dates">{job.dates}</p>

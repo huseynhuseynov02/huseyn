@@ -160,9 +160,9 @@ export function SiteChrome() {
               </nav>
               <div className="menu-bottom">
                 <a href="mailto:huseynhuseynov.contact@gmail.com"><IconMail />Email</a>
-                <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer"><IconGitHub />GitHub <i className="ext" aria-hidden="true">↗</i></a>
-                <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer"><IconWhatsApp />WhatsApp <i className="ext" aria-hidden="true">↗</i></a>
-                <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer"><IconLinkedIn />LinkedIn <i className="ext" aria-hidden="true">↗</i></a>
+                <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer"><IconGitHub />GitHub</a>
+                <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer"><IconWhatsApp />WhatsApp</a>
+                <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer"><IconLinkedIn />LinkedIn</a>
               </div>
               <CopyEmail className="copy-email menu-copy" />
             </div>

@@ -26,7 +26,6 @@ function CardMore({ show, href, host, copy, tools }) {
           <p className="card-link">
             <a href={href} target="_blank" rel="noopener noreferrer">
               <span>{host}</span>
-              <i className="ext" aria-hidden="true">↗</i>
             </a>
           </p>
         </motion.div>

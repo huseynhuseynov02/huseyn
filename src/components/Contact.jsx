@@ -28,9 +28,9 @@ export function Contact() {
           <Enter tag="div" delay={0.3}>
             <dt>Social</dt>
             <dd className="social-links">
-              <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer"><IconLinkedIn />LinkedIn <i className="ext" aria-hidden="true">↗</i></a>
-              <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer"><IconGitHub />GitHub <i className="ext" aria-hidden="true">↗</i></a>
-              <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer"><IconWhatsApp />WhatsApp <i className="ext" aria-hidden="true">↗</i></a>
+              <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer"><IconLinkedIn />LinkedIn</a>
+              <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer"><IconGitHub />GitHub</a>
+              <a href="https://wa.me/994993327202" target="_blank" rel="noopener noreferrer"><IconWhatsApp />WhatsApp</a>
             </dd>
           </Enter>
           <Enter tag="div" delay={0.36}>
