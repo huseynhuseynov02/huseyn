@@ -373,21 +373,24 @@
 
   const scrub = () => {
     if (!root.classList.contains("is-ready")) return;
-    const start = window.innerHeight * 0.92;
-    const end = window.innerHeight * 0.4;
+    const vh = window.innerHeight;
+    const start = vh;
+    const end = vh * 0.62;
+    const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
     units.forEach((el) => {
       const top = el.getBoundingClientRect().top;
-      const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+      let progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+      if (atBottom && top < vh) progress = 1;
       const pieces = el.querySelectorAll(".piece");
       if (!pieces.length) {
-        el.classList.toggle("in", progress > 0.4);
+        el.classList.toggle("in", progress > 0.08);
         return;
       }
       const span = pieces.length + 2;
       pieces.forEach((piece, index) => {
-        piece.classList.toggle("show", progress * span > index + 0.4);
+        piece.classList.toggle("show", progress * span > index + 0.15);
       });
-      el.classList.toggle("in", progress > 0.08);
+      el.classList.toggle("in", progress > 0.02);
     });
   };
 
