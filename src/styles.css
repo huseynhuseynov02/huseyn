@@ -608,6 +608,50 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.54s; }
 
 .what-section h2 { margin-bottom: clamp(28px, 5vh, 56px); }
 
+.what-cards { display: flex; flex-direction: column; }
+
+.what-card {
+  position: relative;
+  margin-top: -1px;
+  padding: 34px 26px 64px;
+  border: 1px dashed rgba(243, 243, 241, 0.38);
+  background:
+    linear-gradient(#f3f3f1, #f3f3f1) left top / 16px 1.5px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) left top / 1.5px 16px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) right top / 16px 1.5px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) right top / 1.5px 16px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) left bottom / 16px 1.5px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) left bottom / 1.5px 16px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) right bottom / 16px 1.5px no-repeat,
+    linear-gradient(#f3f3f1, #f3f3f1) right bottom / 1.5px 16px no-repeat;
+}
+
+.what-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.what-card .panel-kicker { margin-top: 22px; }
+.what-card p { color: #c8c3ce; max-width: 46ch; }
+.what-card .tags { margin-top: 4px; }
+
+.what-check {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(243, 243, 241, 0.72);
+  color: #f3f3f1;
+}
+
 .what-layout {
   display: grid;
   gap: 28px;

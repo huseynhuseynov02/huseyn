@@ -54,47 +54,47 @@ export function About() {
   );
 }
 
+const practices = [
+  {
+    title: "Develop",
+    copy: "I build and maintain web application features across the frontend and the backend. That includes fullstack work at Stage17 and frontend internships at FlyRank AI and CodeAlpha.",
+    tools: ["HTML5", "CSS3", "JavaScript", "React.js", "Java", "Python", "C", "OOP", "Data structures"],
+  },
+  {
+    title: "Found",
+    copy: "DevJoint is an IT education platform in Baku. I lead a team of 10+. The previous cohort reached 500+ participants across Frontend, Backend, Fullstack, Data Science, Data Analytics, and AI Engineering. The free, self-paced, and mentor-led tiers include scholarships up to 100%.",
+    tools: ["Team leadership", "Partnerships", "Entrepreneurship", "Mentorship", "Curriculum"],
+  },
+  {
+    title: "Audit",
+    copy: "At MilliSec I train in governance, risk, compliance, and IT audit. I hold ISC2’s Foundations of Governance, Risk, and Compliance certificate.",
+    tools: ["Governance", "Risk assessment", "Security controls", "Security auditing", "Regulatory compliance"],
+  },
+];
+
 export function Practice() {
   return (
-    <section className="section what-section is-stepped" id="practice">
-      <div className="what-sticky">
+    <section className="section what-section" id="practice">
       <div className="inner">
         <h2 data-reveal>What <span className="grad">I do</span></h2>
-        <div className="what-layout">
-          <div className="switch" role="tablist" aria-label="What I do">
-            <button type="button" role="tab" id="tab-develop" aria-controls="panel-develop" aria-selected="true">Develop</button>
-            <button type="button" role="tab" id="tab-found" aria-controls="panel-found" aria-selected="false" tabIndex={-1}>Found</button>
-            <button type="button" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" tabIndex={-1}>Audit</button>
-          </div>
-          <div className="panel" data-reveal>
-            <div id="panel-develop" role="tabpanel" aria-labelledby="tab-develop">
+        <div className="what-cards">
+          {practices.map((item) => (
+            <article className="what-card" key={item.title}>
+              <h3>{item.title}</h3>
               <p className="panel-kicker">Description</p>
-              <p>I build and maintain web application features across the frontend and the backend. That includes fullstack work at Stage17 and frontend internships at FlyRank AI and CodeAlpha.</p>
+              <p>{item.copy}</p>
               <p className="panel-kicker">Skillset and tools</p>
               <ul className="tags">
-                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React.js</li>
-                <li>Java</li><li>Python</li><li>C</li><li>OOP</li><li>Data structures</li>
+                {item.tools.map((tool) => <li key={tool}>{tool}</li>)}
               </ul>
-            </div>
-            <div id="panel-found" role="tabpanel" aria-labelledby="tab-found" hidden>
-              <p className="panel-kicker">Description</p>
-              <p>DevJoint is an IT education platform in Baku. I lead a team of 10+. The previous cohort reached 500+ participants across Frontend, Backend, Fullstack, Data Science, Data Analytics, and AI Engineering. The free, self-paced, and mentor-led tiers include scholarships up to 100%.</p>
-              <p className="panel-kicker">Skillset and tools</p>
-              <ul className="tags">
-                <li>Team leadership</li><li>Partnerships</li><li>Entrepreneurship</li><li>Mentorship</li><li>Curriculum</li>
-              </ul>
-            </div>
-            <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
-              <p className="panel-kicker">Description</p>
-              <p>At MilliSec I train in governance, risk, compliance, and IT audit. I hold ISC2’s Foundations of Governance, Risk, and Compliance certificate.</p>
-              <p className="panel-kicker">Skillset and tools</p>
-              <ul className="tags">
-                <li>Governance</li><li>Risk assessment</li><li>Security controls</li><li>Security auditing</li><li>Regulatory compliance</li>
-              </ul>
-            </div>
-          </div>
+              <span className="what-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12">
+                  <path d="M3.2 8.2 6.4 11.4 12.8 4.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </span>
+            </article>
+          ))}
         </div>
-      </div>
       </div>
     </section>
   );
