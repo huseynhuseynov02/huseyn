@@ -1,20 +1,88 @@
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { asset } from "../asset.js";
+import { Enter, LayoutPing, SPRING_SOFT } from "../motion/ui.jsx";
 
 function Preview({ file }) {
   return <img className="site-preview" src={asset("previews/" + file)} alt="" width="1280" height="800" />;
 }
 
-export function Work() {
+function CardMore({ show, href, host, copy, tools }) {
+  const reduce = useReducedMotion();
   return (
-    <section className="section work-section" id="work">
-      <div className="inner section-head" data-reveal>
+    <AnimatePresence initial={false}>
+      {show && (
+        <motion.div
+          className="card-details"
+          initial={reduce ? false : { height: 0, opacity: 0, filter: "blur(4px)" }}
+          animate={{ height: "auto", opacity: 1, filter: "none" }}
+          exit={reduce ? undefined : { height: 0, opacity: 0, filter: "blur(4px)" }}
+          transition={reduce ? { duration: 0 } : SPRING_SOFT}
+          style={{ overflow: "hidden" }}
+        >
+          <p className="card-copy">{copy}</p>
+          <p className="tools-label">Tools and features</p>
+          <p className="tools">{tools}</p>
+          <p className="card-link">
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <span>{host}</span>
+              <i className="ext" aria-hidden="true">↗</i>
+            </a>
+          </p>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function Work() {
+  const [fine, setFine] = useState(false);
+  const [open, setOpen] = useState(null);
+  const [shown, setShown] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setFine(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      setShown(true);
+      return undefined;
+    }
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setShown(true);
+      watch.disconnect();
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.01 });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+
+  const tap = (id) => (event) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    event.preventDefault();
+    setOpen((cur) => (cur === id ? null : id));
+  };
+
+  return (
+    <section ref={ref} className={"section work-section is-pinned" + (shown ? " is-in" : "")} id="work" data-motion>
+      <LayoutPing />
+      <div className="work-sticky">
+      <Enter className="inner section-head">
         <h2>My <span className="grad">work</span></h2>
         <span className="hint">05</span>
-      </div>
+      </Enter>
       <div className="work-bleed">
-        <div className="work-row" tabIndex={0} aria-label="Selected work. Scroll sideways.">
-          <article className="card card-wide">
-            <a className="card-face" href="https://devjoint.dev" target="_blank" rel="noopener noreferrer">
+        <div className="work-row is-track" tabIndex={0} aria-label="Selected work. Scroll sideways.">
+          <article className={"card card-wide" + (open === "dj" ? " is-open" : "")} style={{ "--i": 0 }}>
+            <a className="card-face" href="https://devjoint.dev" target="_blank" rel="noopener noreferrer" onClick={tap("dj")}>
+              <i className="spot" aria-hidden="true"></i>
               <div className="visual visual-dj">
                 <div className="visual-top"><span>01 — Platform</span><span>Baku</span></div>
                 <div className="zoom">
@@ -33,109 +101,55 @@ export function Work() {
                 <span className="preview-note">Open site</span>
               </div>
               <div className="card-meta"><span className="num">01</span><div><h3>DevJoint</h3><p>IT education platform</p></div></div>
-              <p className="card-copy">Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%.</p>
-              <p className="tools-label">Tools and features</p>
-              <p className="tools">Leadership, curriculum, six learning tracks</p>
-              <p className="card-link"><span>devjoint.dev</span></p>
             </a>
+            <CardMore show={fine || open === "dj"} href="https://devjoint.dev" host="devjoint.dev" copy="Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%." tools="Leadership, curriculum, six learning tracks" />
           </article>
 
-          <article className="card">
-            <a className="card-face" href="https://stage17.me" target="_blank" rel="noopener noreferrer">
-              <div className="visual visual-s17">
-                <div className="visual-top"><span>02 — Product</span><span>Baku</span></div>
-                <div className="window zoom">
-                  <div className="window-bar"><i></i><i></i><i></i></div>
-                  <div className="window-body">
-                    <div className="window-side"><span></span><span></span><span></span><span></span></div>
-                    <div className="window-main">
-                      <b></b><em></em><em className="short"></em>
-                      <div className="cells"><i></i><i></i><i></i></div>
-                    </div>
-                  </div>
-                </div>
-                <div className="visual-top"><span>Frontend & backend</span><span>Stage17</span></div>
+          <article className={"card" + (open === "s17" ? " is-open" : "")} style={{ "--i": 1 }}>
+            <a className="card-face" href="https://stage17.me" target="_blank" rel="noopener noreferrer" onClick={tap("s17")}>
+              <i className="spot" aria-hidden="true"></i>
+              <div className="visual visual-cover">
                 <Preview file="stage17.jpg" />
-                <span className="preview-note">Open site</span>
               </div>
               <div className="card-meta"><span className="num">02</span><div><h3>Stage17</h3><p>Fullstack developer</p></div></div>
-              <p className="card-copy">Web application features, from the interface through to the backend. Apr 2026 – Present.</p>
-              <p className="tools-label">Tools and features</p>
-              <p className="tools">Frontend, backend, product features</p>
-              <p className="card-link"><span>stage17.me</span></p>
             </a>
+            <CardMore show={fine || open === "s17"} href="https://stage17.me" host="stage17.me" copy="Web application features, from the interface through to the backend. Apr 2026 – Present." tools="Frontend, backend, product features" />
           </article>
 
-          <article className="card">
-            <a className="card-face" href="https://deyerx.tech" target="_blank" rel="noopener noreferrer">
-              <div className="visual visual-dx">
-                <div className="visual-top"><span>03 — Product</span><span>Baku</span></div>
-                <div className="zoom">
-                  <p className="visual-stat">3.5×</p>
-                  <p className="visual-caption">sales-focused SMM and Meta ads</p>
-                </div>
-                <ul className="pills"><li>Landing</li><li>SMM</li><li>Meta ads</li><li>Content</li></ul>
+          <article className={"card" + (open === "dx" ? " is-open" : "")} style={{ "--i": 2 }}>
+            <a className="card-face" href="https://deyerx.tech" target="_blank" rel="noopener noreferrer" onClick={tap("dx")}>
+              <i className="spot" aria-hidden="true"></i>
+              <div className="visual visual-cover">
                 <Preview file="deyerx.jpg" />
-                <span className="preview-note">Open site</span>
               </div>
               <div className="card-meta"><span className="num">03</span><div><h3>DeyerX</h3><p>SMM landing page</p></div></div>
-              <p className="card-copy">Digital SMM and performance marketing site. Social content, Meta ads, and a consultation path built around sales.</p>
-              <p className="tools-label">Tools and features</p>
-              <p className="tools">Landing page, social content, performance ads</p>
-              <p className="card-link"><span>deyerx.tech</span></p>
             </a>
+            <CardMore show={fine || open === "dx"} href="https://deyerx.tech" host="deyerx.tech" copy="Digital SMM and performance marketing site. Social content, Meta ads, and a consultation path built around sales." tools="Landing page, social content, performance ads" />
           </article>
 
-          <article className="card">
-            <a className="card-face" href="https://flyrank.ai" target="_blank" rel="noopener noreferrer">
-              <div className="visual visual-fly">
-                <svg className="net zoom" viewBox="0 0 800 420" fill="none" aria-hidden="true">
-                  <g stroke="rgba(243,243,241,0.35)" strokeWidth="1.4">
-                    <path d="M70 110 L230 170 L390 70 L560 180 L730 100" />
-                    <path d="M110 320 L250 220 L430 350 L610 240 L740 360" />
-                    <path d="M230 170 L250 220" />
-                    <path d="M390 70 L430 350" />
-                    <path d="M560 180 L610 240" />
-                  </g>
-                  <g fill="#f3f3f1">
-                    <circle cx="70" cy="110" r="4" /><circle cx="230" cy="170" r="4" />
-                    <circle cx="560" cy="180" r="4" /><circle cx="730" cy="100" r="4" />
-                    <circle cx="110" cy="320" r="4" /><circle cx="250" cy="220" r="4" />
-                    <circle cx="430" cy="350" r="4" /><circle cx="610" cy="240" r="4" />
-                    <circle cx="740" cy="360" r="4" />
-                  </g>
-                  <circle cx="390" cy="70" r="8" fill="#3ec8ff" />
-                </svg>
-                <p className="fly-line zoom">AI products, on the front end.</p>
-                <div className="visual-top"><span>04 — Interface</span><span>Remote</span></div>
+          <article className={"card" + (open === "fly" ? " is-open" : "")} style={{ "--i": 3 }}>
+            <a className="card-face" href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" onClick={tap("fly")}>
+              <i className="spot" aria-hidden="true"></i>
+              <div className="visual visual-cover">
                 <Preview file="flyrank.jpg" />
-                <span className="preview-note">Open site</span>
               </div>
               <div className="card-meta"><span className="num">04</span><div><h3>FlyRank AI</h3><p>Front-end AI engineer intern</p></div></div>
-              <p className="card-copy">Frontend development for AI-driven products. Jul 2026 – Aug 2026. Remote.</p>
-              <p className="tools-label">Tools and features</p>
-              <p className="tools">Frontend, AI product interfaces</p>
-              <p className="card-link"><span>flyrank.ai</span></p>
             </a>
+            <CardMore show={fine || open === "fly"} href="https://flyrank.ai" host="flyrank.ai" copy="Frontend development for AI-driven products. Jul 2026 – Aug 2026. Remote." tools="Frontend, AI product interfaces" />
           </article>
 
-          <article className="card">
-            <a className="card-face" href="https://codealpha.tech" target="_blank" rel="noopener noreferrer">
-              <div className="visual visual-code">
-                <div className="visual-top"><span>05 — Interface</span><span>Remote</span></div>
-                <div className="stack zoom"><span>HTML</span><span className="outline">CSS</span><span>JS</span></div>
-                <div className="visual-top"><span>CodeAlpha</span><span>2026</span></div>
+          <article className={"card" + (open === "code" ? " is-open" : "")} style={{ "--i": 4 }}>
+            <a className="card-face" href="https://codealpha.tech" target="_blank" rel="noopener noreferrer" onClick={tap("code")}>
+              <i className="spot" aria-hidden="true"></i>
+              <div className="visual visual-cover">
                 <Preview file="codealpha.jpg" />
-                <span className="preview-note">Open site</span>
               </div>
               <div className="card-meta"><span className="num">05</span><div><h3>CodeAlpha</h3><p>Frontend developer intern</p></div></div>
-              <p className="card-copy">Frontend development tasks in HTML, CSS, and JavaScript. Jul 2026 – Aug 2026. Remote.</p>
-              <p className="tools-label">Tools and features</p>
-              <p className="tools">HTML, CSS, JavaScript</p>
-              <p className="card-link"><span>codealpha.tech</span></p>
             </a>
+            <CardMore show={fine || open === "code"} href="https://codealpha.tech" host="codealpha.tech" copy="Frontend development tasks in HTML, CSS, and JavaScript. Jul 2026 – Aug 2026. Remote." tools="HTML, CSS, JavaScript" />
           </article>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -153,7 +167,7 @@ export function Stack() {
       </div>
       <div className="stack-field" data-stack>
         {words.map((word, index) => (
-          <span key={word} style={{ "--d": drifts[index] }}>{word}</span>
+          <span key={word} data-tip={word} style={{ "--d": drifts[index] }}><i>{word}</i></span>
         ))}
       </div>
       <div className="marquee" aria-hidden="true">

@@ -49,38 +49,7 @@ export function boot() {
     follow();
   }
 
-  const menuBtn = document.querySelector(".menu-btn");
-  const menu = document.querySelector(".menu");
   const header = document.querySelector(".header");
-  const main = document.querySelector("main");
-  const footer = document.querySelector("footer");
-
-  let menuTimer = 0;
-  let menuOpen = false;
-  const setMenu = (open, opts = {}) => {
-    if (!menu || !menuBtn) return;
-    menuOpen = open;
-    window.clearTimeout(menuTimer);
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    [header, main, footer].forEach((el) => {
-      if (el) el.inert = open;
-    });
-    if (open) {
-      menu.hidden = false;
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => document.body.classList.add("menu-open"));
-      });
-      const first = menu.querySelector(".menu-nav a");
-      if (first) first.focus({ preventScroll: true });
-      return;
-    }
-    document.body.classList.remove("menu-open");
-    const hide = () => { menu.hidden = true; };
-    if (reduce) hide();
-    else menuTimer = window.setTimeout(hide, 420);
-    if (opts.focus !== false) menuBtn.focus({ preventScroll: true });
-  };
 
   const line = document.querySelector(".scroll-line");
   const markHeader = () => {
@@ -92,12 +61,6 @@ export function boot() {
   };
   markHeader();
   window.addEventListener("scroll", markHeader, { passive: true });
-
-  menuBtn?.addEventListener("click", () => setMenu(!menuOpen));
-  menu?.querySelector(".menu-close")?.addEventListener("click", () => setMenu(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu && !menu.hidden) setMenu(false);
-  });
 
   const tabs = [...document.querySelectorAll(".switch [role='tab']")];
   const selectTab = (tab) => {
@@ -128,10 +91,12 @@ export function boot() {
 
   const practice = document.querySelector(".what-section");
   if (practice && tabs.length > 1 && !reduce) {
-    const sticky = document.createElement("div");
-    sticky.className = "what-sticky";
-    while (practice.firstChild) sticky.appendChild(practice.firstChild);
-    practice.appendChild(sticky);
+    if (!practice.querySelector(":scope > .what-sticky")) {
+      const sticky = document.createElement("div");
+      sticky.className = "what-sticky";
+      while (practice.firstChild) sticky.appendChild(practice.firstChild);
+      practice.appendChild(sticky);
+    }
     practice.classList.add("is-stepped");
     let shown = -1;
     const stepTabs = () => {
@@ -145,8 +110,12 @@ export function boot() {
       selectTab(tabs[index]);
     };
     stepTabs();
-    window.addEventListener("scroll", stepTabs, { passive: true });
-    window.addEventListener("resize", stepTabs);
+    if (practice.dataset.stepBound !== "1") {
+      practice.dataset.stepBound = "1";
+      window.addEventListener("scroll", stepTabs, { passive: true });
+      window.addEventListener("resize", stepTabs);
+      window.addEventListener("portfolio:layout", stepTabs);
+    }
   } else {
     tabs.forEach((tab) => {
       tab.addEventListener("pointerenter", (e) => {
@@ -210,10 +179,12 @@ export function boot() {
   const bleed = document.querySelector(".work-bleed");
   const workSection = document.querySelector(".work-section");
   if (row && bleed && workSection && !reduce) {
-    const sticky = document.createElement("div");
-    sticky.className = "work-sticky";
-    while (workSection.firstChild) sticky.appendChild(workSection.firstChild);
-    workSection.appendChild(sticky);
+    if (!workSection.querySelector(":scope > .work-sticky")) {
+      const sticky = document.createElement("div");
+      sticky.className = "work-sticky";
+      while (workSection.firstChild) sticky.appendChild(workSection.firstChild);
+      workSection.appendChild(sticky);
+    }
     workSection.classList.add("is-pinned");
     row.classList.add("is-track");
     const pin = () => {
@@ -230,8 +201,12 @@ export function boot() {
       bleed.classList.toggle("is-end", progress > 0.98);
     };
     pin();
-    window.addEventListener("resize", pin);
-    window.addEventListener("scroll", pin, { passive: true });
+    if (workSection.dataset.pinBound !== "1") {
+      workSection.dataset.pinBound = "1";
+      window.addEventListener("resize", pin);
+      window.addEventListener("scroll", pin, { passive: true });
+      window.addEventListener("portfolio:layout", pin);
+    }
   } else if (row && bleed) {
     const edge = () => {
       bleed.classList.toggle("is-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 8);
@@ -388,16 +363,23 @@ export function boot() {
   }
 
   if (!reduce) {
-    document.querySelectorAll("h1, h2, .job h3").forEach((el) => split(el, "char"));
-    document.querySelectorAll(".prose p, .job-copy, .panel [role='tabpanel'] > p:not(.panel-kicker)").forEach((el) => split(el, "word"));
+    document.querySelectorAll("h1, h2, .job h3").forEach((el) => {
+      if (el.closest("[data-motion]")) return;
+      split(el, "char");
+    });
+    document.querySelectorAll(".prose p, .job-copy, .panel [role='tabpanel'] > p:not(.panel-kicker)").forEach((el) => {
+      if (el.closest("[data-motion]")) return;
+      split(el, "word");
+    });
     document.querySelectorAll(".has-split").forEach((el) => {
       if (!el.closest("h1")) el.classList.remove("has-split");
     });
     document.querySelectorAll("[data-reveal]").forEach((el) => el.removeAttribute("data-reveal"));
   }
 
-  const units = [...document.querySelectorAll("h2, .prose p, .facts > div, .job, .block .row, .contact-list > div, .panel")].filter((el) => !el.closest(".card"));
-  units.forEach((el) => {
+  const units = [...document.querySelectorAll("h2, .prose p, .facts > div, .job, .block .row, .contact-list > div, .panel")].filter((el) => !el.closest(".card") && !el.closest("[data-motion]"));
+  units.forEach((el, index) => {
+    el.style.setProperty("--enter", String(index % 10));
     if (el.querySelector(".piece")) el.classList.add("has-split");
     else el.classList.add("rise");
   });
@@ -414,14 +396,14 @@ export function boot() {
       if (atBottom && top < vh) progress = 1;
       const pieces = el.querySelectorAll(".piece");
       if (!pieces.length) {
-        el.classList.toggle("in", progress > 0.08);
+        if (progress > 0.08) el.classList.add("in");
         return;
       }
       const span = pieces.length + 2;
       pieces.forEach((piece, index) => {
-        piece.classList.toggle("show", progress * span > index + 0.15);
+        if (progress * span > index + 0.15) piece.classList.add("show");
       });
-      el.classList.toggle("in", progress > 0.02);
+      if (progress > 0.02) el.classList.add("in");
     });
   };
 
@@ -434,7 +416,9 @@ export function boot() {
     window.addEventListener("resize", scrub);
   }
 
+  let scrollToken = 0;
   const smoothScrollTo = (top, done) => {
+    const token = ++scrollToken;
     if (reduce) {
       window.scrollTo(0, top);
       if (done) done();
@@ -446,6 +430,7 @@ export function boot() {
     const t0 = performance.now();
     root.style.scrollBehavior = "auto";
     const step = (now) => {
+      if (token !== scrollToken) return;
       const p = Math.min(1, (now - t0) / dur);
       window.scrollTo(0, start + dist * (1 - Math.pow(1 - p, 3)));
       if (p < 1) window.requestAnimationFrame(step);
@@ -482,10 +467,36 @@ export function boot() {
       });
     };
     if (document.body.classList.contains("menu-open")) {
-      setMenu(false, { focus: false });
-      window.setTimeout(run, reduce ? 0 : 240);
+      window.dispatchEvent(new Event("portfolio:close-menu"));
+      window.setTimeout(run, reduce ? 0 : 280);
     } else run();
   });
+
+  if ("IntersectionObserver" in window) {
+    const enterWatch = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-shown");
+        enterWatch.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.01 });
+    document.querySelectorAll(".eyebrow, .tags li, .block-title, .switch button, .panel-kicker, .hint").forEach((el, index) => {
+      if (el.closest("[data-motion]")) return;
+      el.classList.add("blur-enter");
+      el.style.setProperty("--enter", String(index % 12));
+      if (el.matches(".tags li") && !el.dataset.tip) el.dataset.tip = el.textContent.trim();
+      enterWatch.observe(el);
+    });
+    document.querySelectorAll(".stack-field span").forEach((el, index) => {
+      el.classList.add("fade-in");
+      el.style.setProperty("--enter", String(index % 12));
+      if (!el.dataset.tip) el.dataset.tip = el.textContent.trim();
+      enterWatch.observe(el);
+    });
+    document.querySelectorAll(".pills li").forEach((el) => {
+      if (!el.dataset.tip) el.dataset.tip = el.textContent.trim();
+    });
+  }
 
   const loader = document.querySelector(".loader");
   const label = document.querySelector("[data-load-label]");

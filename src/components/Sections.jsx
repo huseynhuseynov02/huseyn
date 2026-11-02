@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Enter, SPRING_SOFT } from "../motion/ui.jsx";
+
 export function Hero() {
   return (
     <section className="hero">
@@ -52,7 +56,8 @@ export function About() {
 
 export function Practice() {
   return (
-    <section className="section what-section" id="practice">
+    <section className="section what-section is-stepped" id="practice">
+      <div className="what-sticky">
       <div className="inner">
         <h2 data-reveal>What <span className="grad">I do</span></h2>
         <div className="what-layout">
@@ -90,54 +95,111 @@ export function Practice() {
           </div>
         </div>
       </div>
+      </div>
     </section>
   );
 }
 
+const jobs = [
+  {
+    id: "dj",
+    now: true,
+    role: "Co-founder & CEO",
+    org: "DevJoint",
+    href: "https://devjoint.dev",
+    dates: "Jan 2026 – Present · Baku",
+    year: "Now",
+    copy: "Co-founded and lead an IT education platform. Six tracks, a team of 10+, and a previous cohort of 500+.",
+  },
+  {
+    id: "s17",
+    now: true,
+    role: "Fullstack Developer",
+    org: "Stage17",
+    href: "https://stage17.me",
+    dates: "Apr 2026 – Present · Baku",
+    year: "Now",
+    copy: "Develop and maintain web application features across the frontend and the backend.",
+  },
+  {
+    id: "fly",
+    now: false,
+    role: "Front-end AI Engineer Intern",
+    org: "FlyRank AI",
+    href: "",
+    dates: "Jul 2026 – Aug 2026 · Remote",
+    year: "2026",
+    copy: "Worked on frontend development for AI-driven products.",
+  },
+  {
+    id: "code",
+    now: false,
+    role: "Frontend Developer Intern",
+    org: "CodeAlpha",
+    href: "",
+    dates: "Jul 2026 – Aug 2026 · Remote",
+    year: "2026",
+    copy: "Completed frontend development tasks using HTML, CSS, and JavaScript.",
+  },
+];
+
 export function Career() {
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState({});
+
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setOpen({ dj: true, s17: true, fly: true, code: true });
+    }
+  }, []);
+
   return (
-    <section className="section" id="career">
+    <section className="section" id="career" data-motion>
       <div className="inner">
-        <div className="section-head" data-reveal>
+        <Enter className="section-head">
           <h2>My career & <span className="grad">experience</span></h2>
-        </div>
+        </Enter>
         <ol className="timeline">
-          <li className="job is-now" data-reveal>
-            <div>
-              <h3>Co-founder & CEO</h3>
-              <p className="org"><a href="https://devjoint.dev" target="_blank" rel="noopener noreferrer">DevJoint</a></p>
-              <p className="dates">Jan 2026 – Present · Baku</p>
-            </div>
-            <p className="year"><span>Now</span></p>
-            <p className="job-copy">Co-founded and lead an IT education platform. Six tracks, a team of 10+, and a previous cohort of 500+.</p>
-          </li>
-          <li className="job is-now" data-reveal>
-            <div>
-              <h3>Fullstack Developer</h3>
-              <p className="org"><a href="https://stage17.me" target="_blank" rel="noopener noreferrer">Stage17</a></p>
-              <p className="dates">Apr 2026 – Present · Baku</p>
-            </div>
-            <p className="year"><span>Now</span></p>
-            <p className="job-copy">Develop and maintain web application features across the frontend and the backend.</p>
-          </li>
-          <li className="job" data-reveal>
-            <div>
-              <h3>Front-end AI Engineer Intern</h3>
-              <p className="org">FlyRank AI</p>
-              <p className="dates">Jul 2026 – Aug 2026 · Remote</p>
-            </div>
-            <p className="year"><span>2026</span></p>
-            <p className="job-copy">Worked on frontend development for AI-driven products.</p>
-          </li>
-          <li className="job" data-reveal>
-            <div>
-              <h3>Frontend Developer Intern</h3>
-              <p className="org">CodeAlpha</p>
-              <p className="dates">Jul 2026 – Aug 2026 · Remote</p>
-            </div>
-            <p className="year"><span>2026</span></p>
-            <p className="job-copy">Completed frontend development tasks using HTML, CSS, and JavaScript.</p>
-          </li>
+          {jobs.map((job, index) => {
+            const shown = Boolean(open[job.id]);
+            return (
+              <li key={job.id} className={"job" + (job.now ? " is-now" : "") + (shown ? " is-open" : "")}>
+                <i className="spot" aria-hidden="true"></i>
+                <Enter className="job-main" delay={index * 0.06}>
+                  <button
+                    type="button"
+                    className="job-toggle"
+                    aria-expanded={shown ? "true" : "false"}
+                    onClick={() => setOpen((cur) => ({ ...cur, [job.id]: !cur[job.id] }))}
+                  >
+                    <h3>{job.role}</h3>
+                  </button>
+                  <p className="org">
+                    {job.href ? (
+                      <a href={job.href} target="_blank" rel="noopener noreferrer">{job.org}<i className="ext" aria-hidden="true">↗</i></a>
+                    ) : job.org}
+                  </p>
+                  <p className="dates">{job.dates}</p>
+                </Enter>
+                <Enter tag="p" className="year" delay={index * 0.06}><span>{job.year}</span></Enter>
+                <AnimatePresence initial={false}>
+                  {shown && (
+                    <motion.div
+                      key={job.id}
+                      className="job-more"
+                      initial={reduce ? false : { height: 0, opacity: 0, filter: "blur(4px)" }}
+                      animate={{ height: "auto", opacity: 1, filter: "none" }}
+                      exit={reduce ? undefined : { height: 0, opacity: 0, filter: "blur(4px)" }}
+                      transition={reduce ? { duration: 0 } : SPRING_SOFT}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <p className="job-copy">{job.copy}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

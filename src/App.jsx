@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { asset } from "./asset.js";
-import { Header, Loader, Menu, Rail } from "./components/Chrome.jsx";
+import { Loader, Rail, SiteChrome } from "./components/Chrome.jsx";
 import { About, Career, Hero, Practice } from "./components/Sections.jsx";
 import { Stack, Study, Work } from "./components/Work.jsx";
 import { Contact } from "./components/Contact.jsx";
@@ -17,10 +17,14 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#about">Skip to content</a>
+      <div className="atmosphere" aria-hidden="true">
+        <div className="atmosphere-glow"></div>
+        <div className="atmosphere-grain"></div>
+      </div>
       <div className="scroll-line" aria-hidden="true"></div>
       <div className="jump-line" aria-hidden="true"></div>
       <Loader />
-      <Header />
+      <SiteChrome />
       <Rail />
       <a className="cv-edge" href={asset("Huseyn-Huseynov-CV.pdf")} download>CV</a>
       <div className="cursor" aria-hidden="true"></div>
@@ -34,7 +38,6 @@ export default function App() {
         <Study />
       </main>
       <Contact />
-      <Menu />
     </>
   );
 }
