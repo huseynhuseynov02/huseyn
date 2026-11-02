@@ -165,6 +165,7 @@ export function Career() {
             return (
               <li key={job.id} className={"job" + (job.now ? " is-now" : "") + (shown ? " is-open" : "")}>
                 <i className="spot" aria-hidden="true"></i>
+                <span className="job-mark" aria-hidden="true"></span>
                 <Enter className="job-main" delay={index * 0.06}>
                   <button
                     type="button"
