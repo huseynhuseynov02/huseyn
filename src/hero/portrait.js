@@ -1,7 +1,8 @@
-import * as THREE from "./vendor/three.module.js";
+import * as THREE from "three";
 
-const canvas = document.getElementById("hero3d");
-if (canvas) mount(canvas);
+export function mountPortrait(canvas) {
+  if (canvas) mount(canvas);
+}
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -15,7 +16,7 @@ function loadImage(src) {
 async function mount(canvas) {
   let bust;
   try {
-    bust = await loadImage("portrait-bust.png");
+    bust = await loadImage(import.meta.env.BASE_URL + "portrait-bust.png");
   } catch (err) {
     return;
   }

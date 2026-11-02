@@ -39,6 +39,8 @@ body {
 
 body.menu-open { overflow: hidden; }
 
+#root { display: contents; }
+
 body::before {
   content: "";
   position: fixed;

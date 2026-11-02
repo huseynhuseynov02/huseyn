@@ -1,4 +1,4 @@
-(function () {
+export function boot() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
 
@@ -490,4 +490,4 @@
     }, 380);
   };
   window.requestAnimationFrame(step);
-})();
+}
