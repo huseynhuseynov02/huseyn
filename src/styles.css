@@ -659,6 +659,23 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.74s; }
   opacity: 0.7;
 }
 
+.what-section.is-stepped {
+  height: calc(100dvh + var(--pin-extra, 0px));
+  padding: 0;
+}
+
+.what-sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: calc(var(--header) + 8px) 0 20px;
+}
+
 .stack-section .section-head { justify-content: center; }
 .stack-section h2 { text-align: center; width: 100%; }
 
@@ -766,6 +783,7 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.74s; }
 .work-row.is-track {
   overflow: visible;
   width: max-content;
+  padding-right: 16px;
   scroll-snap-type: none;
   will-change: transform;
 }

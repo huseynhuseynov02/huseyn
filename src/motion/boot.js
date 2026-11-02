@@ -117,9 +117,6 @@ export function boot() {
   };
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => selectTab(tab));
-    tab.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") selectTab(tab);
-    });
     tab.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
@@ -129,6 +126,35 @@ export function boot() {
     });
   });
 
+  const practice = document.querySelector(".what-section");
+  if (practice && tabs.length > 1 && !reduce) {
+    const sticky = document.createElement("div");
+    sticky.className = "what-sticky";
+    while (practice.firstChild) sticky.appendChild(practice.firstChild);
+    practice.appendChild(sticky);
+    practice.classList.add("is-stepped");
+    let shown = -1;
+    const stepTabs = () => {
+      const distance = Math.round(window.innerHeight * 0.85 * (tabs.length - 1));
+      practice.style.setProperty("--pin-extra", distance + "px");
+      const start = practice.offsetTop;
+      const progress = distance <= 0 ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+      const index = Math.min(tabs.length - 1, Math.floor(progress * tabs.length));
+      if (index === shown) return;
+      shown = index;
+      selectTab(tabs[index]);
+    };
+    stepTabs();
+    window.addEventListener("scroll", stepTabs, { passive: true });
+    window.addEventListener("resize", stepTabs);
+  } else {
+    tabs.forEach((tab) => {
+      tab.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") selectTab(tab);
+      });
+    });
+  }
+
   const roles = [
     { word: "Co-founder", place: "of DevJoint" },
     { word: "Developer", place: "at Stage17" },
@@ -136,7 +162,8 @@ export function boot() {
   ];
   const roleSlot = document.querySelector(".role-slot");
   const rolePlace = document.querySelector("[data-role-place]");
-  if (roleSlot && rolePlace && !reduce) {
+  if (roleSlot && rolePlace && !reduce && roleSlot.dataset.bound !== "1") {
+    roleSlot.dataset.bound = "1";
     let index = 0;
     let busy = false;
     window.setInterval(() => {
@@ -190,11 +217,15 @@ export function boot() {
     workSection.classList.add("is-pinned");
     row.classList.add("is-track");
     const pin = () => {
-      const distance = Math.max(0, row.scrollWidth - window.innerWidth + 32);
+      const last = row.lastElementChild;
+      row.style.transform = "none";
+      const inset = 16;
+      const distance = last
+        ? Math.max(0, last.getBoundingClientRect().right - (window.innerWidth - inset))
+        : 0;
       workSection.style.setProperty("--pin-extra", distance + "px");
-      const extra = distance;
       const start = workSection.offsetTop;
-      const progress = extra <= 0 ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / extra));
+      const progress = distance <= 0 ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / distance));
       row.style.transform = "translate3d(" + (-distance * progress).toFixed(2) + "px,0,0)";
       bleed.classList.toggle("is-end", progress > 0.98);
     };
