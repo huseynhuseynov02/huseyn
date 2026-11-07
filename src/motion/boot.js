@@ -1,6 +1,10 @@
+import { bindLoaderGlow, bindMagnetic, bindScrub, bindWhatCards, createSmoothScroll } from "./fx.js";
+
 export function boot() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
+  const smoother = createSmoothScroll();
+  if (smoother) root.classList.add("has-smooth");
 
   const clock = document.querySelector("[data-clock]");
   const tick = () => {
@@ -32,18 +36,45 @@ export function boot() {
       y = e.clientY;
       cursor.style.opacity = "1";
     });
+    let dock = null;
     const grow = (on) => {
       cursor.style.width = on ? "46px" : "18px";
       cursor.style.height = on ? "46px" : "18px";
       cursor.style.margin = on ? "-23px 0 0 -23px" : "-9px 0 0 -9px";
     };
     document.addEventListener("pointerover", (e) => {
-      grow(Boolean(e.target.closest("a, button")));
+      const el = e.target;
+      const dockHost = el.closest("[data-cursor='dock']");
+      const off = el.closest("[data-cursor='disable']");
+      cursor.classList.toggle("is-off", Boolean(off));
+      if (dockHost) {
+        // Cursor stretches into a soft pill behind the icon rail
+        // (moncy.dev "icons" cursor).
+        dock = dockHost;
+        cursor.classList.add("is-dock");
+        const r = dockHost.getBoundingClientRect();
+        cursor.style.width = r.width + 16 + "px";
+        cursor.style.height = r.height + 16 + "px";
+        cursor.style.margin = "0";
+        cursor.style.setProperty("--dock-x", r.left - 8 + "px");
+        cursor.style.setProperty("--dock-y", r.top - 8 + "px");
+        return;
+      }
+      if (dock) {
+        dock = null;
+        cursor.classList.remove("is-dock");
+      }
+      grow(Boolean(el.closest("a, button")) && !off);
     });
     const follow = () => {
       cx += (x - cx) * 0.22;
       cy += (y - cy) * 0.22;
-      cursor.style.transform = "translate(" + cx + "px," + cy + "px)";
+      if (dock) {
+        const r = dock.getBoundingClientRect();
+        cursor.style.transform = "translate(" + (r.left - 8) + "px," + (r.top - 8) + "px)";
+      } else {
+        cursor.style.transform = "translate(" + cx + "px," + cy + "px)";
+      }
       window.requestAnimationFrame(follow);
     };
     follow();
@@ -69,8 +100,29 @@ export function boot() {
   ];
   const roleSlot = document.querySelector(".role-slot");
   const rolePlace = document.querySelector("[data-role-place]");
+  // Split a role word into letters and lay one continuous gradient across
+  // them (background-clip: text per letter, offset by its position).
+  const letterize = (p, text) => {
+    p.textContent = "";
+    Array.from(text).forEach((char, i) => {
+      const span = document.createElement("span");
+      span.className = "ch";
+      span.style.setProperty("--i", String(i));
+      span.textContent = char === " " ? " " : char;
+      p.appendChild(span);
+    });
+    const width = Math.max(1, p.scrollWidth);
+    p.querySelectorAll(".ch").forEach((span) => {
+      span.style.backgroundSize = width + "px 100%";
+      span.style.backgroundPosition = -span.offsetLeft + "px 0";
+    });
+  };
+
   if (roleSlot && rolePlace && !reduce && roleSlot.dataset.bound !== "1") {
     roleSlot.dataset.bound = "1";
+    roleSlot.classList.add("is-letters");
+    const first = roleSlot.querySelector(".role-word");
+    if (first) letterize(first, first.textContent);
     let index = 0;
     let busy = false;
     window.setInterval(() => {
@@ -80,8 +132,8 @@ export function boot() {
       busy = true;
       const next = document.createElement("p");
       next.className = "role-word is-enter";
-      next.textContent = roles[(index + 1) % roles.length].word;
       roleSlot.appendChild(next);
+      letterize(next, roles[(index + 1) % roles.length].word);
       rolePlace.classList.add("is-out");
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
@@ -95,8 +147,8 @@ export function boot() {
         rolePlace.textContent = roles[index].place;
         rolePlace.classList.remove("is-out");
         busy = false;
-      }, 760);
-    }, 2800);
+      }, 1250);
+    }, 3400);
   }
 
   const stack = document.querySelector("[data-stack]");
@@ -301,7 +353,7 @@ export function boot() {
   }
 
   if (!reduce) {
-    document.querySelectorAll("h1, h2, .job h3").forEach((el) => {
+    document.querySelectorAll("h1, h2, .job h3, .hello, .role-kicker").forEach((el) => {
       if (el.closest("[data-motion]")) return;
       split(el, "char");
     });
@@ -333,6 +385,15 @@ export function boot() {
       let progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
       if (atBottom && top < vh) progress = 1;
       const pieces = el.querySelectorAll(".piece");
+      // Scrolling back up past the start line plays the reveal in reverse
+      // (GSAP's "play pause resume reverse"), so sections re-enter later.
+      if (progress <= 0 && top > vh + 40) {
+        if (el.classList.contains("in")) {
+          el.classList.remove("in");
+          pieces.forEach((piece) => piece.classList.remove("show"));
+        }
+        return;
+      }
       if (!pieces.length) {
         if (progress > 0.08) el.classList.add("in");
         return;
@@ -360,6 +421,13 @@ export function boot() {
     if (reduce) {
       window.scrollTo(0, top);
       if (done) done();
+      return;
+    }
+    if (smoother) {
+      smoother.scrollTo(top, () => {
+        scrub();
+        if (done) done();
+      });
       return;
     }
     const start = window.scrollY;
@@ -436,12 +504,18 @@ export function boot() {
     });
   }
 
+  bindScrub();
+  bindMagnetic();
+  bindWhatCards();
+
   const loader = document.querySelector(".loader");
+  const pill = document.querySelector("[data-load-pill]");
   const label = document.querySelector("[data-load-label]");
   const pct = document.querySelector("[data-load-pct]");
   const bar = document.querySelector("[data-load-bar]");
   const ready = () => {
     root.classList.add("is-ready");
+    if (smoother) smoother.sync();
     scrub();
   };
 
@@ -450,6 +524,9 @@ export function boot() {
     ready();
     return;
   }
+
+  bindLoaderGlow(pill);
+  document.body.classList.add("is-loading");
 
   const started = performance.now();
   const step = (now) => {
@@ -463,11 +540,18 @@ export function boot() {
     }
     if (label) label.textContent = "Welcome";
     if (pct) pct.hidden = true;
+    loader.classList.add("is-done");
     window.setTimeout(() => {
-      ready();
-      loader.classList.add("is-leave");
-      window.setTimeout(() => loader.remove(), 950);
-    }, 380);
+      // The pill swells into a circle that swallows the screen, then the
+      // loader fades to reveal the page underneath.
+      loader.classList.add("is-open");
+      window.setTimeout(ready, 420);
+      window.setTimeout(() => loader.classList.add("is-leave"), 760);
+      window.setTimeout(() => {
+        loader.remove();
+        document.body.classList.remove("is-loading");
+      }, 1400);
+    }, 520);
   };
   window.requestAnimationFrame(step);
 }

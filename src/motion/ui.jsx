@@ -30,7 +30,7 @@ export function Enter({ children, className, delay = 0, tag = "div" }) {
   );
 }
 
-export function CopyEmail({ className = "copy-email", style }) {
+export function CopyEmail({ className = "copy-email", style, ...rest }) {
   const [copied, setCopied] = useState(false);
   const reduce = useReducedMotion();
 
@@ -65,7 +65,7 @@ export function CopyEmail({ className = "copy-email", style }) {
   };
 
   return (
-    <button type="button" className={className} style={style} onClick={onClick}>
+    <button type="button" className={className} style={style} onClick={onClick} {...rest}>
       <span className="copy-address">{EMAIL}</span>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

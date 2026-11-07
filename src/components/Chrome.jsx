@@ -20,10 +20,13 @@ export function Loader() {
           <span>A co-founder · A fullstack developer · A GRC trainee ·&nbsp;</span>
         </div>
       </div>
-      <div className="loader-pill" aria-hidden="true">
-        <span data-load-label>Loading</span>
-        <span data-load-pct>0%</span>
-        <i data-load-bar></i>
+      <div className="loader-pill" data-load-pill aria-hidden="true">
+        <span className="loader-glow"></span>
+        <span className="loader-text">
+          <span data-load-label>Loading</span>
+          <span data-load-pct>0%</span>
+          <i data-load-bar></i>
+        </span>
       </div>
     </div>
   );
@@ -37,6 +40,7 @@ function PillLink({ id, label, current, pillId, delay = 0, onNavigate }) {
       className="blur-enter"
       style={{ "--enter": delay }}
       aria-current={on ? "true" : undefined}
+      data-cursor="disable"
       onClick={onNavigate}
     >
       {on && (
@@ -117,8 +121,8 @@ export function SiteChrome() {
   return (
     <div data-react-chrome="">
       <header className="header">
-        <a className="brand blur-enter" style={{ "--enter": 0 }} href="#top">Huseyn</a>
-        <CopyEmail className="header-mail copy-email blur-enter" style={{ "--enter": 2 }} />
+        <a className="brand blur-enter" style={{ "--enter": 0 }} href="#top" data-cursor="disable">Huseyn</a>
+        <CopyEmail className="header-mail copy-email blur-enter" style={{ "--enter": 2 }} data-cursor="disable" />
         <nav className="nav" aria-label="Primary">
           {LINKS.map((link, index) => (
             <PillLink key={link.id} id={link.id} label={link.label} current={current} pillId="active-nav-pill" delay={index + 1} />
@@ -175,7 +179,7 @@ export function SiteChrome() {
 
 export function Rail() {
   return (
-    <aside className="rail" aria-label="Contact links">
+    <aside className="rail" aria-label="Contact links" data-cursor="dock">
       <a href="mailto:huseynhuseynov.contact@gmail.com" aria-label="Email"><IconMail /></a>
       <a href="https://www.linkedin.com/in/huseyn--huseynov" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
       <a href="https://github.com/huseynhuseynov02" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><IconGitHub /></a>

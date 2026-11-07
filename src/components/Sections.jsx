@@ -18,14 +18,16 @@ export function Hero() {
       </div>
       <div className="portrait hero-anim d2">
         <div className="glow" aria-hidden="true"></div>
-        <canvas id="hero3d" aria-label="Stylized 3D portrait of Huseyn Huseynov"></canvas>
+        <canvas id="hero3d" aria-label="Animated particle sculpture"></canvas>
       </div>
-      <div className="hero-role hero-anim d3">
-        <p className="role-kicker">A</p>
-        <div className="role-slot">
-          <p className="role-word" data-role-word>Co-founder</p>
+      <div className="hero-role">
+        <div className="hero-role-in hero-anim d3">
+          <p className="role-kicker">A</p>
+          <div className="role-slot">
+            <p className="role-word" data-role-word>Co-founder</p>
+          </div>
+          <p className="role-place" data-role-place>of DevJoint</p>
         </div>
-        <p className="role-place" data-role-place>of DevJoint</p>
       </div>
     </section>
   );
@@ -73,27 +75,67 @@ const practices = [
 ];
 
 export function Practice() {
+  const [active, setActive] = useState(null);
+  const [fine, setFine] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setFine(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const toggle = (title) => () => setActive((cur) => (cur === title ? null : title));
+
   return (
     <section className="section what-section" id="practice">
       <div className="inner">
         <h2 data-reveal>What <span className="grad">I do</span></h2>
-        <div className="what-cards">
-          {practices.map((item) => (
-            <article className="what-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p className="panel-kicker">Description</p>
-              <p>{item.copy}</p>
-              <p className="panel-kicker">Skillset and tools</p>
-              <ul className="tags">
-                {item.tools.map((tool) => <li key={tool}>{tool}</li>)}
-              </ul>
-              <span className="what-check" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="12" height="12">
-                  <path d="M3.2 8.2 6.4 11.4 12.8 4.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                </svg>
-              </span>
-            </article>
-          ))}
+        <div
+          className={"what-cards" + (active ? " has-active" : "")}
+          onMouseLeave={fine ? () => setActive(null) : undefined}
+        >
+          <span className="what-line what-line-top" aria-hidden="true"></span>
+          <span className="what-line what-line-bottom" aria-hidden="true"></span>
+          <span className="what-line what-line-left" aria-hidden="true"></span>
+          <span className="what-line what-line-right" aria-hidden="true"></span>
+          {practices.map((item, index) => {
+            const on = active === item.title;
+            return (
+              <article
+                className={"what-card" + (on ? " is-active" : "") + (active && !on ? " is-sibling" : "")}
+                key={item.title}
+                style={{ "--n": index }}
+                onMouseEnter={fine ? () => setActive(item.title) : undefined}
+              >
+                {index > 0 && <span className="what-line what-line-split" aria-hidden="true"></span>}
+                <i className="what-corner what-corner-tl" aria-hidden="true"></i>
+                <i className="what-corner what-corner-tr" aria-hidden="true"></i>
+                <i className="what-corner what-corner-bl" aria-hidden="true"></i>
+                <i className="what-corner what-corner-br" aria-hidden="true"></i>
+                <button
+                  type="button"
+                  className="what-head"
+                  aria-expanded={on ? "true" : "false"}
+                  onClick={fine ? undefined : toggle(item.title)}
+                >
+                  <h3>{item.title}</h3>
+                  <span className="what-arrow" aria-hidden="true"></span>
+                </button>
+                <div className="what-body">
+                  <p className="panel-kicker">Description</p>
+                  <p className="what-copy">{item.copy}</p>
+                  <div className="what-tools">
+                    <p className="panel-kicker">Skillset and tools</p>
+                    <ul className="tags">
+                      {item.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -160,6 +202,9 @@ export function Career() {
           <h2>My career & <span className="grad">experience</span></h2>
         </Enter>
         <ol className="timeline">
+          <li className="timeline-rail" aria-hidden="true">
+            <i className="timeline-dot"></i>
+          </li>
           {jobs.map((job, index) => {
             const shown = Boolean(open[job.id]);
             return (

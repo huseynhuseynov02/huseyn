@@ -12,8 +12,9 @@
   --motion: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --loop: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-  --display: "Clash Display", Syne, "Segoe UI", sans-serif;
-  --sans: Geist, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Clash Display", Sora, Syne, "Segoe UI", sans-serif;
+  --sans: Satoshi, Geist, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
 }
 
 *,

@@ -1,0 +1,521 @@
+/* ==========================================================================
+   motion.css — extra choreography layered over styles.css
+   (loader reveal, hero exit scrub, What-I-do accordion, career rail,
+   letter-by-letter role rotator, magnetic rail, cursor modes)
+   ========================================================================== */
+
+html.has-smooth { scroll-behavior: auto; }
+
+/* --------------------------------------------------------------------------
+   Loader: pointer glow inside the pill, blinking caret, circular reveal
+   -------------------------------------------------------------------------- */
+
+.js .loader-pill {
+  --mx: 50%;
+  --my: 50%;
+  overflow: hidden;
+  min-height: 0;
+  transition:
+    min-width 0.9s cubic-bezier(0.33, 0.11, 1, 0.72),
+    min-height 0.9s cubic-bezier(0.33, 0.11, 1, 0.72),
+    border-radius 0.9s cubic-bezier(0.33, 0.11, 1, 0.72),
+    box-shadow 0.4s ease;
+}
+
+.loader-glow {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 220px;
+  height: 120px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #3ec8ff;
+  filter: blur(30px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.loader-pill:hover .loader-glow { opacity: 0.55; }
+
+.loader-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  transition: opacity 0.45s ease, transform 0.6s var(--ease);
+}
+
+.loader-text i { transition: opacity 0.2s; }
+
+.loader.is-done .loader-text i { animation: caret-blink 0.5s steps(1) 3; }
+
+.loader.is-open .loader-pill {
+  min-width: 260vmax;
+  min-height: 260vmax;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.loader.is-open .loader-glow { opacity: 0; }
+
+.loader.is-open .loader-text {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.js .loader.is-leave {
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+@keyframes caret-blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Hero: letter-by-letter intro for the small lines + scroll-out scrub
+   -------------------------------------------------------------------------- */
+
+html.is-ready .hello.hero-anim { animation: none; opacity: 1; }
+
+html.is-ready .hello .piece,
+html.is-ready .role-kicker .piece {
+  animation: letter 0.95s var(--ease) both;
+  animation-delay: calc(0.04s + var(--i) * 34ms);
+}
+
+.hero { --hp: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-copy,
+  .js .hero-role {
+    will-change: transform, opacity;
+  }
+
+  html.is-ready .hero .hero-copy,
+  html.is-ready .hero .hero-role {
+    opacity: calc(1 - var(--hp, 0) * 2.4);
+    transform: translate3d(0, calc(var(--hp, 0) * 24vh), 0);
+  }
+
+  html.is-ready .hero .hero-role {
+    transform: translate3d(0, calc(var(--hp, 0) * 30vh), 0);
+  }
+
+  .hero.is-gone .hero-copy,
+  .hero.is-gone .hero-role { visibility: hidden; }
+
+  /* About copy slides up a little slower than the page (parallax). */
+  #about { --ap: 1; }
+
+  #about .about-grid {
+    transform: translate3d(0, calc((1 - var(--ap, 1)) * -9vh), 0);
+    will-change: transform;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Role rotator: continuous gradient across staggered letters
+   -------------------------------------------------------------------------- */
+
+.role-slot.is-letters .role-word,
+.role-slot.is-letters .role-word.is-enter,
+.role-slot.is-letters .role-word.is-leave {
+  background: none;
+  color: inherit;
+  transform: none;
+  transition: none;
+}
+
+.role-slot.is-letters .ch {
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(100deg, #f3f8ff 10%, #3ec8ff 70%);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translateY(0);
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+  transition-delay: calc(var(--i, 0) * 40ms);
+  will-change: transform;
+}
+
+.role-slot.is-letters .role-word.is-enter .ch { transform: translateY(118%); }
+.role-slot.is-letters .role-word.is-leave .ch { transform: translateY(-118%); }
+
+/* --------------------------------------------------------------------------
+   What I do: dashed frame draws itself, corners pop, content flickers in,
+   then the cards behave as a hover/tap accordion
+   -------------------------------------------------------------------------- */
+
+.what-cards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.what-cards .what-card {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 30px 26px 28px;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  min-height: 0;
+  transition: flex-grow 0.55s var(--ease), padding 0.55s var(--ease);
+}
+
+.what-line {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.what-line-top,
+.what-line-bottom,
+.what-line-split {
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #f3f3f1 0 7px, transparent 7px 14px);
+  clip-path: inset(0 50% 0 50%);
+}
+
+.what-line-top { top: 0; }
+.what-line-bottom { bottom: 0; }
+.what-line-split { top: -1px; }
+
+.what-line-left,
+.what-line-right {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, #f3f3f1 0 7px, transparent 7px 14px);
+  clip-path: inset(50% 0 50% 0);
+}
+
+.what-line-left { left: 0; }
+.what-line-right { right: 0; }
+
+.what-corner {
+  position: absolute;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #f3f3f1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.what-corner-tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.what-corner-tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+.what-corner-bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+.what-corner-br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.what-head,
+.what-body { opacity: 0; }
+
+.what-cards[data-drawn] .what-line { animation: what-draw 1.2s var(--ease) forwards; }
+.what-cards[data-drawn] .what-corner { animation: what-pop 0.2s 0.5s forwards; }
+.what-cards[data-drawn] .what-head,
+.what-cards[data-drawn] .what-body { animation: what-flicker 0.5s 1s forwards; }
+
+@keyframes what-draw {
+  80% { opacity: 0.8; }
+  to { clip-path: inset(0); opacity: 0.22; }
+}
+
+@keyframes what-pop { to { opacity: 1; } }
+
+@keyframes what-flicker {
+  0%, 25%, 35%, 60% { opacity: 0; }
+  30%, 40%, 50%, 100% { opacity: 1; }
+}
+
+.what-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+
+.what-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.what-arrow {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-left: 1.5px solid #f3f3f1;
+  border-bottom: 1.5px solid #f3f3f1;
+  transform: rotate(-45deg);
+  transition: transform 0.5s var(--ease);
+}
+
+.what-card.is-active .what-arrow { transform: translateY(-3px) rotate(135deg); }
+
+.what-body .panel-kicker { margin-top: 22px; }
+.what-copy { color: #c8c3ce; max-width: 46ch; }
+.what-copy,
+.what-body .panel-kicker { transition: opacity 0.35s var(--ease); }
+
+.what-tools {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: max-height 0.5s var(--ease), opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.what-tools .panel-kicker { margin-top: 22px; }
+.what-tools .tags { margin-top: 10px; padding-bottom: 4px; }
+
+.what-card.is-active .what-tools {
+  max-height: 420px;
+  opacity: 1;
+  transform: none;
+  transition: max-height 0.55s var(--ease), opacity 0.35s 0.12s var(--ease), transform 0.35s 0.12s var(--ease);
+}
+
+.what-card.is-sibling .what-copy,
+.what-card.is-sibling .what-body .panel-kicker { opacity: 0.3; }
+
+@media (min-width: 980px) {
+  .what-cards { min-height: clamp(560px, 76vh, 820px); }
+  .what-cards .what-card { padding: 40px 50px; }
+  .what-card.is-active { flex-grow: 1.9; }
+  .what-card.is-sibling { flex-grow: 0.55; padding: 16px 50px; }
+  .what-head h3 { font-size: clamp(2.4rem, 3.6vw, 3.6rem); }
+}
+
+/* --------------------------------------------------------------------------
+   Career: one rail that grows with scroll, a pulsing dot at its tip,
+   entries light up as the rail reaches them
+   -------------------------------------------------------------------------- */
+
+.timeline { --tp: 0; position: relative; }
+
+.timeline-rail {
+  position: absolute;
+  left: -14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  opacity: min(1, calc(var(--tp, 0) * 8));
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--tp, 0) * 100%);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(62, 200, 255, 0.1), #3ec8ff 14%, #8ad8ff);
+  box-shadow: 0 0 12px rgba(62, 200, 255, 0.55);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tp, 0) * 100%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #eaf7ff;
+  transform: translate(-50%, -50%);
+  animation: rail-pulse 0.8s linear infinite;
+}
+
+@keyframes rail-pulse {
+  0%, 10%, 30%, 64%, 80%, 100% {
+    box-shadow: 0 0 5px 2px rgba(138, 216, 255, 0.9), 0 0 15px 6px rgba(62, 200, 255, 0.55), 0 0 90px 18px rgba(62, 200, 255, 0.35);
+  }
+  20%, 50%, 70%, 90% {
+    box-shadow: 0 0 5px 2px rgba(138, 216, 255, 0.9);
+  }
+}
+
+.timeline.has-rail .year::before { display: none; }
+
+.js .timeline.has-rail .job {
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), background-color 0.3s var(--motion), box-shadow 0.3s var(--motion), padding 0.3s var(--motion);
+}
+
+.js .timeline.has-rail .job:not([data-lit]) {
+  opacity: 0.18;
+  transform: translateX(-8px);
+}
+
+@media (min-width: 980px) {
+  .timeline-rail { left: -30px; }
+}
+
+@media (max-width: 799px) {
+  /* Phones already draw a mark column at x = 15px; the rail takes it over. */
+  .timeline-rail { left: 15px; width: 1px; }
+  .timeline-dot { left: 0.5px; }
+  .timeline.has-rail .job::before { display: none; }
+  .js .timeline.has-rail .job:not([data-lit]) { transform: translateX(-4px); }
+}
+
+/* --------------------------------------------------------------------------
+   Magnetic rail icons + cursor modes
+   -------------------------------------------------------------------------- */
+
+.rail a,
+.social-links a { will-change: transform; }
+
+.cursor {
+  transition: width 0.3s ease-out, height 0.3s ease-out, margin 0.3s ease-out, border-radius 0.3s ease-out, opacity 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+.cursor.is-off {
+  width: 6px !important;
+  height: 6px !important;
+  margin: -3px 0 0 -3px !important;
+  opacity: 0.55;
+}
+
+.cursor.is-dock {
+  border-radius: 999px;
+  mix-blend-mode: normal;
+  background: rgba(62, 200, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(62, 200, 255, 0.35), 0 0 24px rgba(62, 200, 255, 0.25);
+  transition: transform 0.25s ease-out, width 0.3s ease-out, height 0.3s ease-out, margin 0.3s ease-out, border-radius 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+body.has-cursor [data-cursor="disable"],
+body.has-cursor [data-cursor="disable"] * { cursor: pointer; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion: everything visible, nothing animated
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .what-line { clip-path: none; opacity: 0.22; animation: none !important; }
+  .what-corner { opacity: 1; animation: none !important; }
+  .what-head,
+  .what-body { opacity: 1; animation: none !important; }
+  .timeline-dot { animation: none; }
+  .js .timeline.has-rail .job:not([data-lit]) { opacity: 1; transform: none; }
+  .loader-glow { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Typography pass: Satoshi for body, Clash Display for headlines, Geist Mono
+   with tabular figures for every number, label, date and index
+   -------------------------------------------------------------------------- */
+
+body { font-feature-settings: "ss01", "cv11"; }
+
+h1, h2, h3, .display, .role-word, .role-kicker, .hello, .what-head h3, .job h3, .card-meta h3 {
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero h1 { letter-spacing: -0.05em; font-weight: 600; }
+.section h2, .display { letter-spacing: -0.045em; font-weight: 500; }
+
+/* Numbers, labels and small caps → mono, tabular */
+[data-clock],
+.hero-meta,
+.eyebrow,
+.block-title,
+.tools-label,
+.panel-kicker,
+.hint,
+.dates,
+.row em,
+.num,
+.visual-top,
+.mini-stats span,
+.legal,
+.loader-pill,
+.copy-state,
+.preview-note,
+.pills li,
+.tags li,
+.cv-edge,
+.what-card .panel-kicker {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "zero";
+}
+
+.tags li,
+.pills li { font-size: 0.78rem; letter-spacing: 0.02em; }
+
+.dates { font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.row em { font-size: 0.86rem; letter-spacing: 0.04em; }
+.legal { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Big figures keep the display face but with lining tabular digits */
+.year,
+.visual-stat,
+.mini-stats strong,
+.role-slot {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.year { font-family: var(--mono); font-weight: 500; letter-spacing: -0.02em; }
+.num { font-weight: 500; letter-spacing: 0.08em; }
+[data-clock] { letter-spacing: 0.12em; }
+.hero-meta { letter-spacing: 0.14em; }
+
+/* Nav links: mono small caps like a control panel */
+.nav a {
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+/* Particle sculpture: calmer backdrop so the points read crisply */
+.portrait .glow { opacity: 0.5; width: 110%; height: 70%; filter: blur(14px); }
+
+/* --------------------------------------------------------------------------
+   Desktop fixes
+   -------------------------------------------------------------------------- */
+
+/* Role column: the inner wrapper must span the grid cell, otherwise the
+   absolutely-positioned role word is clipped to the width of "of DevJoint". */
+.hero-role-in { width: 100%; align-self: stretch; min-width: 0; }
+.role-slot { width: 100%; min-width: 14ch; }
+
+/* Nav roll-up: park the hidden label fully outside the pill so it never
+   peeks through the bottom padding. */
+.nav a { line-height: 1.1; }
+.nav a span + span { transform: translateY(190%); }
+.nav a:hover span:first-child,
+.nav a:focus-visible span:first-child,
+.nav a[aria-current="true"] span:first-child { transform: translateY(-190%); }
+.nav a:hover span + span,
+.nav a:focus-visible span + span,
+.nav a[aria-current="true"] span + span { transform: translateY(0); }
