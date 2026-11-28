@@ -24,7 +24,7 @@ export function Hero() {
         <div className="hero-role-in hero-anim d3">
           <p className="role-kicker">A</p>
           <div className="role-slot">
-            <p className="role-word" data-role-word>Co-founder</p>
+            <p className="role-word" data-role-word>Founder</p>
           </div>
           <p className="role-place" data-role-place>of DevJoint</p>
         </div>
@@ -41,7 +41,7 @@ export function About() {
           <p className="eyebrow">About me</p>
           <h2>I lead an IT education platform and build fullstack products.</h2>
           <div className="prose">
-            <p>I’m a computer science student at Azerbaijan Technical University, SABAH Groups, through 2029. I co-founded DevJoint in Baku: mentor-led and self-paced training across six tracks, a team of 10+, and a previous cohort of 500+.</p>
+            <p>I’m a computer science student at Azerbaijan Technical University, SABAH Groups, through 2029. I founded DevJoint in Baku: mentor-led and self-paced training across six tracks, a team of 10+, and a previous cohort of 500+.</p>
             <p>I work as a fullstack developer at Stage17. I interned on the frontend at FlyRank AI and CodeAlpha. Since July 2026 I have been training in governance, risk, compliance, and IT audit at MilliSec.</p>
             <p>In 2026 I also finished a semester in entrepreneurship at IE Business School, an entrepreneurship program at SABAH.HUB, and a five-month fullstack program at Peerstack Academy.</p>
           </div>
@@ -146,12 +146,12 @@ const jobs = [
   {
     id: "dj",
     now: true,
-    role: "Co-founder & CEO",
+    role: "Founder & CEO",
     org: "DevJoint",
     href: "https://devjoint.dev",
     dates: "Jan 2026 – Present · Baku",
     year: "Now",
-    copy: "Co-founded and lead an IT education platform. Six tracks, a team of 10+, and a previous cohort of 500+.",
+    copy: "Founded and lead an IT education platform. Six tracks, a team of 10+, and a previous cohort of 500+.",
   },
   {
     id: "s17",

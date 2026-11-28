@@ -101,7 +101,7 @@ export function Work() {
               </div>
               <div className="card-meta"><span className="num">01</span><div><h3>DevJoint</h3><p>IT education platform</p></div></div>
             </a>
-            <CardMore show={fine || open === "dj"} href="https://devjoint.dev" host="devjoint.dev" copy="Co-founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%." tools="Leadership, curriculum, six learning tracks" />
+            <CardMore show={fine || open === "dj"} href="https://devjoint.dev" host="devjoint.dev" copy="Founder and CEO. Mentor-led and self-paced training, a team of 10+, and scholarships up to 100%." tools="Leadership, curriculum, six learning tracks" />
           </article>
 
           <article className={"card" + (open === "s17" ? " is-open" : "")} style={{ "--i": 1 }}>

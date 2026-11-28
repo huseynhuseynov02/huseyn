@@ -16,8 +16,8 @@ export function Loader() {
     <div className="loader" role="status" aria-label="Loading portfolio">
       <div className="loader-marquee" aria-hidden="true">
         <div className="loader-track">
-          <span>A co-founder · A fullstack developer · A GRC trainee ·&nbsp;</span>
-          <span>A co-founder · A fullstack developer · A GRC trainee ·&nbsp;</span>
+          <span>A founder · A fullstack developer · A GRC trainee ·&nbsp;</span>
+          <span>A founder · A fullstack developer · A GRC trainee ·&nbsp;</span>
         </div>
       </div>
       <div className="loader-pill" data-load-pill aria-hidden="true">

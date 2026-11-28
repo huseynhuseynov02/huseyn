@@ -94,7 +94,7 @@ export function boot() {
   window.addEventListener("scroll", markHeader, { passive: true });
 
   const roles = [
-    { word: "Co-founder", place: "of DevJoint" },
+    { word: "Founder", place: "of DevJoint" },
     { word: "Developer", place: "at Stage17" },
     { word: "GRC trainee", place: "at MilliSec" },
   ];
