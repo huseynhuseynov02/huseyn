@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { asset } from "../asset.js";
-import { Enter, LayoutPing, SPRING_SOFT } from "../motion/ui.jsx";
+import { LayoutPing, SPRING_SOFT } from "../motion/ui.jsx";
 
 function Preview({ file }) {
   return <img className="site-preview" src={asset("previews/" + file)} alt="" width="1280" height="800" />;
@@ -73,10 +73,10 @@ export function Work() {
     <section ref={ref} className={"section work-section is-pinned" + (shown ? " is-in" : "")} id="work" data-motion>
       <LayoutPing />
       <div className="work-sticky">
-      <Enter className="inner section-head">
+      <div className="inner section-head">
         <h2>My <span className="grad">work</span></h2>
         <span className="hint">05</span>
-      </Enter>
+      </div>
       <div className="work-bleed">
         <div className="work-row is-track" tabIndex={0} aria-label="Selected work. Scroll sideways.">
           <article className={"card card-wide" + (open === "dj" ? " is-open" : "")} style={{ "--i": 0 }}>

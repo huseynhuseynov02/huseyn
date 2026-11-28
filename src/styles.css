@@ -838,8 +838,17 @@ html.is-ready .rail a:nth-child(5) { animation-delay: 0.54s; }
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
+  box-sizing: border-box;
+  padding-top: calc(var(--header) + 16px);
+}
+
+.work-section.is-pinned .section-head {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(16px, 3vh, 28px);
 }
 
 .work-row.is-track {
